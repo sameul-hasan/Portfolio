@@ -1,5 +1,5 @@
 {
-  "name": "My workflow 2",
+  "name": "Multi-Agent Research & Document Orchestrator",
   "nodes": [
     {
       "parameters": {
@@ -13,7 +13,7 @@
       ],
       "id": "00faacd9-0119-43ea-9f0e-12ae4989b3b1",
       "name": "When chat message received",
-      "webhookId": "a752a05e-2aa0-4992-950e-814933e8e375"
+      "webhookId": "REDACTED_WEBHOOK_ID"
     },
     {
       "parameters": {
@@ -46,7 +46,7 @@
       "name": "Groq Chat Model",
       "credentials": {
         "groqApi": {
-          "id": "AgoWAZcOv9hus7LB",
+          "id": "YOUR_CREDENTIAL_ID",
           "name": "Groq account"
         }
       }
@@ -144,7 +144,7 @@
   "versionId": "f8d8b965-6513-4eb9-a3cd-d85fdf41ec18",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "22f16ad4b75f2fd171fa9a4c0f5cafd313a9b6ddc8333cb03132a148067c5d0b"
+    "instanceId": "REDACTED_INSTANCE_ID"
   },
   "id": "JoKLq4e8MCaDOnhU",
   "tags": []

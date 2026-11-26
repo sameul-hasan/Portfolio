@@ -1,5 +1,5 @@
 {
-  "name": "everyday rendom code idea",
+  "name": "Everyday Random Code Idea Bot",
   "nodes": [
     {
       "parameters": {
@@ -23,7 +23,7 @@
     },
     {
       "parameters": {
-        "chatId": "6384152073",
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
         "text": "=💡 Daily Idea code Bot:\n\n{{ $json.output }}\n",
         "additionalFields": {}
       },
@@ -35,10 +35,10 @@
       ],
       "id": "5f756ade-54c8-4ce1-a142-3a165f859dd0",
       "name": "Send a text message",
-      "webhookId": "2f82237e-9779-447c-a218-9fe6efc6bf22",
+      "webhookId": "REDACTED_WEBHOOK_ID",
       "credentials": {
         "telegramApi": {
-          "id": "1wbOgjrVCcrf4eKD",
+          "id": "YOUR_CREDENTIAL_ID",
           "name": "Telegram account"
         }
       }
@@ -73,7 +73,7 @@
       "name": "Groq Chat Model",
       "credentials": {
         "groqApi": {
-          "id": "Um1L6ugAj6C9Q81l",
+          "id": "YOUR_CREDENTIAL_ID",
           "name": "Groq account"
         }
       }
@@ -108,7 +108,7 @@
       "name": "Groq Chat Model1",
       "credentials": {
         "groqApi": {
-          "id": "azb3zzCh7p9iddE7",
+          "id": "YOUR_CREDENTIAL_ID",
           "name": "Groq account 2"
         }
       }
@@ -182,7 +182,7 @@
   "versionId": "7a89f0cb-547c-47a6-9204-568daa6bf731",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "47602d97fabdb2b1a408047f14a349737380c49fbf81b41a1e12433e4923c3e1"
+    "instanceId": "REDACTED_INSTANCE_ID"
   },
   "id": "ZzBoEtZkhStR6Hp7",
   "tags": []

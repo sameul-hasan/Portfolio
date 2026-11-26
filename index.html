@@ -1,125 +1,230 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sameul Hasan | Developer Portfolio</title>
-  <meta name="description" content="Portfolio of Md Sameul Hasan — Software Engineering student building practical web and AI-assisted tools." />
-  <meta name="keywords" content="Sameul Hasan, Software Engineer, AI Developer, Full-Stack Developer, Portfolio" />
-  <meta name="author" content="Md Sameul Hasan" />
-  <meta name="theme-color" content="#f8fafc" />
-
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f172a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2'></polygon></svg>' />
-
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Outfit', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          }
-        }
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch {}
+  </script>
+
+  <title>Md. Sameul Hasan | Software Engineer</title>
+  <meta name="description" content="Portfolio of Md. Sameul Hasan — Software Engineering student at Daffodil International University building web applications, local SLMs, RAG assistants, and n8n AI workflows.">
+  <meta name="keywords" content="Sameul Hasan, Md. Sameul Hasan, Software Engineering, DIU, DIU Robotics Club, ICADHI 2026, Full-Stack Developer, AI Systems, Three.js">
+  <meta name="author" content="Md. Sameul Hasan">
+
+  <meta property="og:title" content="Md. Sameul Hasan | Software Engineer">
+  <meta property="og:description" content="Practical web systems, local SLMs, grounded RAG assistants, autonomous n8n workflows, and 13 verified credentials.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="Sameul.png">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23050609'/><text x='16' y='21' font-family='system-ui,sans-serif' font-size='14' font-weight='700' text-anchor='middle' fill='%2367e8f9'>SH</text></svg>">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
       }
     }
   </script>
 
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
-
-  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Syne:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+  <script type="module" src="scene3d.js" fetchpriority="low"></script>
 </head>
-<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-sky-100 selection:text-sky-900">
-  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
-    <div class="absolute -top-24 -left-24 h-80 w-80 rounded-full bg-sky-200/55 blur-3xl"></div>
-    <div class="absolute top-1/3 right-0 h-80 w-80 rounded-full bg-indigo-200/50 blur-3xl"></div>
-    <div class="absolute -bottom-20 left-1/3 h-72 w-72 rounded-full bg-cyan-100/70 blur-3xl"></div>
-  </div>
+<body>
+  <a href="#hero-title" class="skip-link visually-hidden">Skip to main content</a>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+  <canvas id="webgl-canvas" aria-hidden="true"></canvas>
 
-  <header id="navbar" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <div class="mt-3 flex h-16 items-center justify-between rounded-2xl border border-white/60 bg-white/70 px-4 shadow-sm backdrop-blur-xl">
-        <a href="#home" class="flex items-center gap-3">
-          <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-sm font-bold text-white">SH</span>
-          <span class="font-display text-base font-semibold text-slate-900">Sameul Hasan</span>
+  <header class="site-header" id="navbar">
+    <div class="container">
+      <div class="header-bar">
+        <a href="#home" class="brand-link">
+          <span class="brand-name">SAMEUL HASAN</span>
+          <span class="brand-tag">/ SWE • DIU</span>
         </a>
 
-        <nav class="hidden items-center gap-6 text-sm font-medium text-slate-700 lg:flex" aria-label="Primary">
-          <a href="#about" class="nav-link hover:text-slate-950">About</a>
-          <a href="#skills" class="nav-link hover:text-slate-950">Skills</a>
-          <a href="#projects" class="nav-link hover:text-slate-950">Projects</a>
-          <a href="#contact" class="nav-link hover:text-slate-950">Contact</a>
+        <nav class="primary-nav" aria-label="Primary">
+          <ul class="primary-nav-list" role="list">
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Work</a></li>
+            <li><a href="#skills">Stack</a></li>
+            <li><a href="#certificates">Credentials</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
         </nav>
 
-        <div class="hidden items-center gap-2 sm:flex">
-          <a href="https://github.com/sameul-hasan" target="_blank" rel="noreferrer" class="rounded-lg border border-slate-200 bg-white/80 p-2 text-slate-600 transition hover:border-slate-300 hover:text-slate-900" aria-label="GitHub profile">
-            <i data-lucide="github" class="h-4 w-4"></i>
+        <div class="header-actions">
+          <a href="https://github.com/sameul-hasan" target="_blank" rel="noreferrer" class="icon-btn header-social" aria-label="GitHub profile">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+              <path d="M9 18c-4.51 2-5-2-7-2"/>
+            </svg>
           </a>
-          <a href="https://www.linkedin.com/in/sameulhasan/" target="_blank" rel="noreferrer" class="rounded-lg border border-slate-200 bg-white/80 p-2 text-slate-600 transition hover:border-slate-300 hover:text-slate-900" aria-label="LinkedIn profile">
-            <i data-lucide="linkedin" class="h-4 w-4"></i>
+          <a href="https://www.linkedin.com/in/sameulhasan/" target="_blank" rel="noreferrer" class="icon-btn header-social" aria-label="LinkedIn profile">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+              <rect width="4" height="12" x="2" y="9"/>
+              <circle cx="4" cy="4" r="2"/>
+            </svg>
           </a>
-          <a href="#contact" class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800">Let’s Talk</a>
+
+          <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle color theme">
+            <span class="theme-icon-dark" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+              </svg>
+            </span>
+            <span class="theme-icon-light" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+              </svg>
+            </span>
+            <span class="visually-hidden-static theme-icon-dark">Switch to light theme</span>
+            <span class="visually-hidden-static theme-icon-light">Switch to dark theme</span>
+          </button>
+
+          <button type="button" id="drawer-open" class="icon-btn mobile-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-drawer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" x2="20" y1="8" y2="8"/>
+              <line x1="4" x2="20" y1="16" y2="16"/>
+            </svg>
+          </button>
         </div>
-
-        <button id="mobile-menu-toggle" class="rounded-lg border border-slate-200 bg-white/80 p-2 text-slate-700 lg:hidden" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
-          <i data-lucide="menu" class="h-5 w-5"></i>
-        </button>
-      </div>
-      <div id="mobile-menu" class="mt-2 hidden rounded-2xl border border-white/60 bg-white/90 p-4 shadow-sm backdrop-blur-xl lg:hidden">
-        <nav class="space-y-2 text-sm font-medium text-slate-700" aria-label="Mobile">
-          <a href="#about" class="block rounded-md px-2 py-1 hover:bg-slate-100">About</a>
-          <a href="#skills" class="block rounded-md px-2 py-1 hover:bg-slate-100">Skills</a>
-          <a href="#projects" class="block rounded-md px-2 py-1 hover:bg-slate-100">Projects</a>
-          <a href="#contact" class="block rounded-md px-2 py-1 hover:bg-slate-100">Contact</a>
-        </nav>
       </div>
     </div>
   </header>
 
-  <main>
-    <section id="home" class="relative pt-32 pb-20">
-      <div class="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-        <div class="space-y-6 lg:col-span-7" data-hero-intro>
-          <p class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/70 px-3 py-1 text-xs font-medium text-slate-700 backdrop-blur">
-            <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
-            Open to internships and collaboration
-          </p>
-          <h1 class="font-display text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
-            Building practical web and AI tools.
-          </h1>
-          <p class="max-w-2xl text-base leading-relaxed text-slate-700 sm:text-lg">
-            I’m Sameul Hasan, a Software Engineering student at Daffodil International University focused on useful products, clean implementation, and iterative learning.
-          </p>
-          <p class="font-mono text-sm text-slate-600">
-            <span class="text-slate-800">&gt;</span> <span id="typewriter-text"></span><span aria-hidden="true">|</span>
-          </p>
-          <div class="flex flex-wrap gap-3">
-            <a href="#projects" class="rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800">View Projects</a>
-            <a href="mailto:sameulhasanbd@gmail.com?subject=Portfolio%20Collaboration%20Inquiry" class="rounded-xl border border-slate-300 bg-white/80 px-5 py-3 text-sm font-semibold text-slate-900 transition hover:border-slate-400">Email Me</a>
-          </div>
+  <dialog class="Drawer" id="nav-drawer" aria-label="Site navigation">
+    <div class="Drawer-scroller">
+      <nav class="Drawer-sheet" aria-label="Mobile">
+        <div class="drawer-top">
+          <span class="brand-name">SAMEUL HASAN</span>
+          <button type="button" id="drawer-close" class="icon-btn" aria-label="Close menu" autofocus>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+            </svg>
+          </button>
         </div>
 
-        <div class="lg:col-span-5" data-hero-intro>
-          <div class="glass-card interactive-card rounded-3xl p-6 sm:p-8">
-            <div class="mb-6 flex items-center justify-between">
-              <span class="font-mono text-xs uppercase tracking-wide text-slate-500">Developer Snapshot</span>
-              <span class="rounded-full bg-slate-900 px-3 py-1 text-xs font-semibold text-white">SH</span>
+        <ul class="drawer-nav-list" role="list">
+          <li><a href="#about"><span>About</span><span aria-hidden="true">→</span></a></li>
+          <li><a href="#experience"><span>Experience</span><span aria-hidden="true">→</span></a></li>
+          <li><a href="#projects"><span>Selected Work</span><span aria-hidden="true">→</span></a></li>
+          <li><a href="#skills"><span>Technical Stack</span><span aria-hidden="true">→</span></a></li>
+          <li><a href="#certificates"><span>Credentials (13)</span><span aria-hidden="true">→</span></a></li>
+          <li><a href="#contact"><span>Contact</span><span aria-hidden="true">→</span></a></li>
+        </ul>
+
+        <div class="drawer-footer">
+          <div class="drawer-socials">
+            <a href="https://github.com/sameul-hasan" target="_blank" rel="noreferrer" class="card-action-link">GitHub</a>
+            <a href="https://www.linkedin.com/in/sameulhasan/" target="_blank" rel="noreferrer" class="card-action-link">LinkedIn</a>
+            <a href="https://wa.me/8801707654740" target="_blank" rel="noreferrer" class="card-action-link">WhatsApp</a>
+          </div>
+          <a href="mailto:sameulhasanbd@gmail.com?subject=Portfolio%20Inquiry" class="btn btn-primary">Email Sameul</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main-content">
+    <section id="home" class="hero-section" tabindex="-1">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <p class="hero-kicker">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Software Engineering • President, DIU Robotics Club</span>
+            </p>
+
+            <h1 id="hero-title" class="hero-title" tabindex="-1">
+              Engineering <span class="hero-serif-accent">quiet,</span> practical web &amp; AI systems.
+            </h1>
+
+            <p class="hero-summary">
+              I’m <strong>Md. Sameul Hasan</strong>, building full-stack operational tools, offline small-language-model playgrounds, grounded RAG assistants, and automated n8n agent pipelines in Dhaka.
+            </p>
+
+            <p class="terminal-line" aria-live="off">
+              <span class="terminal-prompt" aria-hidden="true">&gt;</span>
+              <span id="typewriter-text">Software Engineering student at DIU</span><span class="cursor-caret" aria-hidden="true">|</span>
+            </p>
+
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-primary">Explore Work</a>
+              <a href="#certificates" class="btn btn-secondary">Credentials (13)</a>
+              <a href="#contact" class="btn btn-ghost">Get in Touch</a>
             </div>
-            <dl class="space-y-4 text-sm text-slate-700">
-              <div class="flex items-center justify-between gap-4">
-                <dt class="font-medium">Focus</dt>
-                <dd class="text-right">Web + AI-assisted tools</dd>
+          </div>
+
+          <div class="hero-3d-stage" id="hero-3d-stage">
+            <div class="stage-fallback-orbital" aria-hidden="true"></div>
+            <div class="stage-hud">
+              <span>Move or drag to orbit</span>
+              <button type="button" id="scene-motion-toggle" class="scene-ctrl-btn">Pause 3D</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section" tabindex="-1">
+      <div class="container">
+        <div class="about-grid">
+          <figure class="portrait-figure">
+            <div class="portrait-frame">
+              <img
+                src="assets/sameul-640.png"
+                srcset="assets/sameul-640.png 640w, assets/sameul-960.png 960w"
+                sizes="(max-width: 768px) 280px, 336px"
+                width="640"
+                height="640"
+                fetchpriority="high"
+                alt="Portrait of Md. Sameul Hasan"
+              >
+            </div>
+            <figcaption class="portrait-caption">
+              <span>MD. SAMEUL HASAN</span>
+              <span>DHAKA, BD</span>
+            </figcaption>
+          </figure>
+
+          <div>
+            <span class="section-eyebrow">01 — Profile</span>
+            <h2 class="section-title">Software that holds up under real constraints.</h2>
+            <p class="about-lead">
+              Whether shipping a Firebase + QR check-in dashboard for an IEEE congress in seven days, running quantized coding models offline, or orchestrating daily Groq + LangChain automations, I value clean architecture, grounded AI behavior, and dependable execution.
+            </p>
+
+            <dl class="metrics-list">
+              <div class="metric-row">
+                <dt class="metric-label">Degree &amp; Standing</dt>
+                <dd class="metric-value">B.Sc. SWE, DIU • CGPA 3.66 / 4.00</dd>
               </div>
-              <div class="flex items-center justify-between gap-4">
-                <dt class="font-medium">Current Role</dt>
-                <dd class="text-right">President, DIU Robotics Club</dd>
+              <div class="metric-row">
+                <dt class="metric-label">Club Leadership</dt>
+                <dd class="metric-value">President, DIU Robotics Club (DIURC)</dd>
               </div>
-              <div class="flex items-center justify-between gap-4">
-                <dt class="font-medium">Academic Standing</dt>
-                <dd class="text-right">CGPA 3.66 / 4.00</dd>
+              <div class="metric-row">
+                <dt class="metric-label">Production Event Ops</dt>
+                <dd class="metric-value">298 Registrations • IEEE ICADHI 2026</dd>
+              </div>
+              <div class="metric-row">
+                <dt class="metric-label">Verified Learning</dt>
+                <dd class="metric-value">13 Certificates • AWS, SQL, Python, ML</dd>
               </div>
             </dl>
           </div>
@@ -127,109 +232,186 @@
       </div>
     </section>
 
-    <section id="about" class="pb-20" data-reveal>
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="glass-card rounded-3xl p-6 sm:p-8 lg:p-10">
-          <h2 class="font-display text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">About</h2>
-          <p class="mt-4 max-w-3xl text-base leading-relaxed text-slate-700">
-            I build end-to-end projects that solve practical student and community problems. My work spans full-stack development, local and cloud AI experimentation, and delivery-focused collaboration in student-led teams.
-          </p>
-          <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
-            <article class="interactive-card rounded-2xl border border-white/70 bg-white/70 p-4" data-reveal-item>
-              <h3 class="font-semibold text-slate-900">Build</h3>
-              <p class="mt-1 text-sm text-slate-600">I translate ideas into usable prototypes and iterate from feedback.</p>
-            </article>
-            <article class="interactive-card rounded-2xl border border-white/70 bg-white/70 p-4" data-reveal-item>
-              <h3 class="font-semibold text-slate-900">Lead</h3>
-              <p class="mt-1 text-sm text-slate-600">I organize technical teams and event operations for measurable outcomes.</p>
-            </article>
-            <article class="interactive-card rounded-2xl border border-white/70 bg-white/70 p-4" data-reveal-item>
-              <h3 class="font-semibold text-slate-900">Learn</h3>
-              <p class="mt-1 text-sm text-slate-600">I improve through small experiments, documentation, and consistent shipping.</p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="skills" class="pb-20" data-reveal>
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+    <section id="experience" class="section" tabindex="-1">
+      <div class="container">
+        <div class="section-head">
           <div>
-            <h2 class="font-display text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">Skills</h2>
-            <p class="mt-2 text-sm text-slate-600">Core capabilities used in current project work.</p>
-          </div>
-          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Skill categories">
-            <button class="skill-tab rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white" data-category="ai" role="tab" aria-selected="true">AI & Agentic</button>
-            <button class="skill-tab rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700" data-category="fullstack" role="tab">Full-Stack</button>
-            <button class="skill-tab rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700" data-category="languages" role="tab">Languages</button>
-            <button class="skill-tab rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700" data-category="cloud" role="tab">Cloud</button>
+            <span class="section-eyebrow">02 — Experience &amp; Milestones</span>
+            <h2 class="section-title">Track Record</h2>
           </div>
         </div>
-        <div id="skills-display-grid" class="grid gap-4 md:grid-cols-2" data-stagger></div>
+
+        <ol class="record-list">
+          <li class="record-row">
+            <span class="record-period">CURRENT</span>
+            <div>
+              <h3 class="record-role">President</h3>
+              <p class="record-org">DIU Robotics Club (DIURC)</p>
+            </div>
+            <p class="record-desc">Leading technical workshops, robotics and AI project tracks, inter-university competition prep, and student engineering teams.</p>
+          </li>
+
+          <li class="record-row">
+            <span class="record-period">2026</span>
+            <div>
+              <h3 class="record-role">Registration Chair &amp; Systems Builder</h3>
+              <p class="record-org">IEEE ICADHI 2026 Congress</p>
+            </div>
+            <p class="record-desc">Engineered and operated a Firebase Auth + Firestore QR check-in platform in one week to coordinate 298 registrations, kits, and meals.</p>
+          </li>
+
+          <li class="record-row">
+            <span class="record-period">TEAM PHOENIX</span>
+            <div>
+              <h3 class="record-role">Hackathon Builder</h3>
+              <p class="record-org">NASA Space Apps Challenge — Barishal</p>
+            </div>
+            <p class="record-desc">Prototyped an interactive environmental education protocol game under rapid hackathon constraints.</p>
+          </li>
+
+          <li class="record-row">
+            <span class="record-period">CGPA 3.66</span>
+            <div>
+              <h3 class="record-role">B.Sc. in Software Engineering</h3>
+              <p class="record-org">Daffodil International University (FSIT)</p>
+            </div>
+            <p class="record-desc">Core focus on software architecture, relational databases, algorithms, applied machine learning, and cloud security.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <section id="projects" class="pb-20" data-reveal>
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+    <section id="projects" class="section" tabindex="-1">
+      <div class="container">
+        <div class="section-head">
           <div>
-            <h2 class="font-display text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">Selected Projects</h2>
-            <p class="mt-2 text-sm text-slate-600">Project links currently point to my GitHub profile until individual repositories are published.</p>
+            <span class="section-eyebrow">03 — Selected Work</span>
+            <h2 class="section-title">Projects &amp; Systems</h2>
+            <p class="section-lead">Interactive case studies, live inspectable n8n workflow JSONs, and full-stack prototypes.</p>
           </div>
-          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Project categories">
-            <button class="project-tab rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white" data-category="All">All</button>
-            <button class="project-tab rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700" data-category="AI & SLMs">AI & SLMs</button>
-            <button class="project-tab rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700" data-category="AI & HealthTech">AI & HealthTech</button>
-            <button class="project-tab rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700" data-category="AI & Agentic Systems">AI & Agentic</button>
-            <button class="project-tab rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700" data-category="Web & Full-Stack">Web & Full-Stack</button>
+          <div class="filter-bar" role="group" aria-label="Filter projects by category" id="project-filters">
+            <button type="button" class="filter-chip" data-category="All" aria-pressed="true">All (6)</button>
+            <button type="button" class="filter-chip" data-category="AI & Agentic Systems" aria-pressed="false">AI &amp; Agentic</button>
+            <button type="button" class="filter-chip" data-category="AI & SLMs" aria-pressed="false">SLMs</button>
+            <button type="button" class="filter-chip" data-category="AI & HealthTech" aria-pressed="false">HealthTech</button>
+            <button type="button" class="filter-chip" data-category="Web & Full-Stack" aria-pressed="false">Full-Stack</button>
           </div>
         </div>
-        <div id="projects-grid" class="grid gap-4 md:grid-cols-2 xl:grid-cols-3" data-stagger></div>
+
+        <div id="projects-grid" class="projects-grid"></div>
       </div>
     </section>
 
-    <section id="contact" class="pb-20" data-reveal>
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="glass-card rounded-3xl p-6 sm:p-8 lg:p-10">
-          <h2 class="font-display text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">Contact</h2>
-          <p class="mt-3 max-w-2xl text-base text-slate-700">If you want to discuss internships, projects, or collaboration, I’d love to connect.</p>
-          <div class="mt-6 flex flex-wrap gap-3">
-            <a href="mailto:sameulhasanbd@gmail.com?subject=Collaboration%20Inquiry%20-%20Sameul%20Hasan" class="rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800">Send Email</a>
-            <button id="copy-email-btn" class="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition hover:border-slate-400">
-              <span id="copy-feedback-text">Copy Email</span>
-            </button>
+    <section id="skills" class="section" tabindex="-1">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">04 — Capabilities</span>
+            <h2 class="section-title">Technical Stack</h2>
           </div>
-          <ul class="mt-6 space-y-2 text-sm text-slate-700">
-            <li><a href="https://github.com/sameul-hasan" target="_blank" rel="noreferrer" class="underline-offset-4 hover:underline">GitHub: github.com/sameul-hasan</a></li>
-            <li><a href="https://www.linkedin.com/in/sameulhasan/" target="_blank" rel="noreferrer" class="underline-offset-4 hover:underline">LinkedIn: linkedin.com/in/sameulhasan</a></li>
-            <li><a href="https://wa.me/8801707654740" target="_blank" rel="noreferrer" class="underline-offset-4 hover:underline">WhatsApp: +8801707654740</a></li>
-            <li><span>Location: Dhaka, Bangladesh</span></li>
-          </ul>
+          <div class="filter-bar" role="group" aria-label="Filter skills by domain" id="skill-filters">
+            <button type="button" class="filter-chip" data-category="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-chip" data-category="ai" aria-pressed="false">AI &amp; Agents</button>
+            <button type="button" class="filter-chip" data-category="fullstack" aria-pressed="false">Web</button>
+            <button type="button" class="filter-chip" data-category="languages" aria-pressed="false">Languages &amp; SQL</button>
+            <button type="button" class="filter-chip" data-category="cloud" aria-pressed="false">Cloud &amp; Ops</button>
+          </div>
+        </div>
+
+        <div id="skills-display-grid" class="skills-grid"></div>
+      </div>
+    </section>
+
+    <section id="certificates" class="section" tabindex="-1">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">05 — Credentials</span>
+            <h2 class="section-title">Verified Certifications</h2>
+            <p class="section-lead">13 completed credentials across AWS Cloud Security, Machine Learning, SQL, Python, Git, Laravel, and Figma.</p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter certificates by category" id="certificate-filters">
+            <button type="button" class="filter-chip" data-category="All" aria-pressed="true">All (13)</button>
+            <button type="button" class="filter-chip" data-category="Cloud & Security" aria-pressed="false">Cloud</button>
+            <button type="button" class="filter-chip" data-category="AI & Data" aria-pressed="false">AI &amp; Data</button>
+            <button type="button" class="filter-chip" data-category="Databases & SQL" aria-pressed="false">SQL</button>
+            <button type="button" class="filter-chip" data-category="Python & Git" aria-pressed="false">Python &amp; Git</button>
+            <button type="button" class="filter-chip" data-category="Web & Design" aria-pressed="false">Web &amp; UX</button>
+          </div>
+        </div>
+
+        <div id="certificates-grid" class="certificates-grid"></div>
+      </div>
+    </section>
+
+    <section id="contact" class="section" tabindex="-1">
+      <div class="container">
+        <div class="contact-grid">
+          <div>
+            <span class="section-eyebrow">06 — Contact</span>
+            <h2 class="contact-headline">
+              Let’s build something <span class="hero-serif-accent">useful.</span>
+            </h2>
+            <p class="section-lead">
+              Open to software engineering internships, applied AI collaborations, and full-stack roles.
+            </p>
+            <div class="hero-actions">
+              <a href="mailto:sameulhasanbd@gmail.com?subject=Collaboration%20Inquiry%20-%20Sameul%20Hasan" class="btn btn-primary">Send Email</a>
+              <button type="button" id="copy-email-btn" class="btn btn-secondary">
+                <span id="copy-feedback-text">Copy Email</span>
+              </button>
+            </div>
+            <p id="copy-status-live" class="visually-hidden-static" aria-live="polite"></p>
+          </div>
+
+          <div class="contact-links-list">
+            <a href="mailto:sameulhasanbd@gmail.com" class="contact-link-row">
+              <span class="contact-link-label">EMAIL</span>
+              <span class="contact-link-value">sameulhasanbd@gmail.com ↗</span>
+            </a>
+            <a href="https://github.com/sameul-hasan" target="_blank" rel="noreferrer" class="contact-link-row">
+              <span class="contact-link-label">GITHUB</span>
+              <span class="contact-link-value">github.com/sameul-hasan ↗</span>
+            </a>
+            <a href="https://www.linkedin.com/in/sameulhasan/" target="_blank" rel="noreferrer" class="contact-link-row">
+              <span class="contact-link-label">LINKEDIN</span>
+              <span class="contact-link-value">linkedin.com/in/sameulhasan ↗</span>
+            </a>
+            <a href="https://wa.me/8801707654740" target="_blank" rel="noreferrer" class="contact-link-row">
+              <span class="contact-link-label">WHATSAPP • DHAKA</span>
+              <span class="contact-link-value">+880 1707-654740 ↗</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-white/70 py-8">
-    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-3 px-4 text-sm text-slate-600 sm:flex-row sm:items-center sm:px-6 lg:px-8">
-      <p>&copy; 2026 Md Sameul Hasan</p>
-      <button id="back-to-top-btn" class="inline-flex items-center gap-1 rounded-md px-2 py-1 text-slate-700 transition hover:bg-slate-100 hover:text-slate-900">
-        <span>Back to top</span>
-        <i data-lucide="arrow-up" class="h-4 w-4"></i>
-      </button>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <p>&copy; 2026 MD. SAMEUL HASAN — DHAKA, BANGLADESH</p>
+        <button type="button" id="back-to-top-btn" class="card-action-link">
+          <span>Top</span>
+          <span aria-hidden="true">↑</span>
+        </button>
+      </div>
     </div>
   </footer>
 
-  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
-    <div class="glass-card relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl p-6 sm:p-8">
-      <button onclick="closeProjectModal()" class="absolute right-4 top-4 rounded-lg border border-slate-200 bg-white/80 p-2 text-slate-700 transition hover:text-slate-900" aria-label="Close modal">
-        <i data-lucide="x" class="h-5 w-5"></i>
+  <dialog id="detail-modal" class="modal-sheet" closedby="any" aria-labelledby="modal-title">
+    <div class="modal-header">
+      <div>
+        <p id="modal-eyebrow" class="section-eyebrow"></p>
+        <h1 id="modal-title" class="modal-title">Details</h1>
+      </div>
+      <button type="button" id="modal-close-btn" class="icon-btn" aria-label="Close modal" autofocus>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+        </svg>
       </button>
-      <div id="project-modal-content"></div>
     </div>
-  </div>
-
-  <script src="script.js"></script>
+    <div id="modal-body" class="modal-body"></div>
+  </dialog>
 </body>
 </html>

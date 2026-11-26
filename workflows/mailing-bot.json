@@ -1,5 +1,5 @@
 {
-  "name": "My workflow",
+  "name": "Gmail AI Triage & Inbox Agent",
   "nodes": [
     {
       "parameters": {
@@ -13,7 +13,7 @@
       ],
       "id": "4ce80f0f-a180-4452-a896-fc8ec5a0cb30",
       "name": "When chat message received",
-      "webhookId": "77906913-1295-4d91-8126-26bc5b288a26"
+      "webhookId": "REDACTED_WEBHOOK_ID"
     },
     {
       "parameters": {
@@ -29,7 +29,7 @@
       "name": "Groq Chat Model",
       "credentials": {
         "groqApi": {
-          "id": "AgoWAZcOv9hus7LB",
+          "id": "YOUR_CREDENTIAL_ID",
           "name": "Groq account"
         }
       }
@@ -76,10 +76,10 @@
       ],
       "id": "fd421644-a2b4-4b27-8655-b92fe5f9647c",
       "name": "Get many messages in Gmail",
-      "webhookId": "c8956f6b-e285-4085-95dd-f8e7984ca8fa",
+      "webhookId": "REDACTED_WEBHOOK_ID",
       "credentials": {
         "gmailOAuth2": {
-          "id": "qtch0ESfB4wm10x6",
+          "id": "YOUR_CREDENTIAL_ID",
           "name": "Gmail account"
         }
       }
@@ -139,7 +139,7 @@
   "versionId": "0a46852d-5a51-4637-bc33-6dec0e308cb4",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "22f16ad4b75f2fd171fa9a4c0f5cafd313a9b6ddc8333cb03132a148067c5d0b"
+    "instanceId": "REDACTED_INSTANCE_ID"
   },
   "id": "k72uBpo128fXYXfT",
   "tags": []

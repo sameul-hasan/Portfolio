@@ -1,5 +1,5 @@
 {
-  "name": "News fetching Bot",
+  "name": "Hacker News AI Summarizer Pipeline",
   "nodes": [
     {
       "parameters": {},
@@ -111,7 +111,7 @@
       "name": "Groq Chat Model",
       "credentials": {
         "groqApi": {
-          "id": "Ok5Lwm9ZfSQ5gRL5",
+          "id": "YOUR_CREDENTIAL_ID",
           "name": "Groq account"
         }
       }
@@ -225,7 +225,7 @@
   "versionId": "3d9d1a53-3175-45ea-ba72-8bd4b8f9a856",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "067fedf68dd00f717899c660b3660c8a9aa654c6d0a3ce064e9974fd93905e4b"
+    "instanceId": "REDACTED_INSTANCE_ID"
   },
   "id": "IYMF5q03PhYKp5yo",
   "tags": []

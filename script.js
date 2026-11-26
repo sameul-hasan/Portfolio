@@ -1,101 +1,181 @@
-// Sameul Hasan - Portfolio JavaScript Engine
+// Md. Sameul Hasan - Editorial Portfolio UI Controller
 
-// Data Store
 const portfolioData = {
+  workflows: [
+    {
+      id: "everyday-code-idea",
+      title: "Everyday Random Code Idea Bot",
+      file: "workflows/everyday-code-idea.json",
+      summary: "Scheduled daily at 07:30 Asia/Dhaka: chains two Groq LangChain agents (Llama 3.1 8B keyword generator → Llama 3.3 70B project architect) and pushes formatted coding prompts to Telegram.",
+      nodes: ["Schedule Trigger (07:30)", "AI Agent 1 (Llama 3.1 8B)", "AI Agent 2 (Llama 3.3 70B)", "Telegram Bot Delivery"]
+    },
+    {
+      id: "news-fetching-bot",
+      title: "Hacker News AI Summarizer Pipeline",
+      file: "workflows/news-fetching-bot.json",
+      summary: "Fetches top Hacker News IDs via HTTP, batches the top 5 stories, queries individual item payloads, summarizes them into strict JSON with Groq Llama 3.3 70B, and exports a structured JSON file.",
+      nodes: ["HTTP Request (Top Stories)", "Code Slice (Top 5)", "SplitInBatches Loop", "Item Fetch", "Groq Summarizer", "Convert to JSON File"]
+    },
+    {
+      id: "mailing-bot",
+      title: "Gmail AI Triage & Inbox Agent",
+      file: "workflows/mailing-bot.json",
+      summary: "Chat-triggered LangChain orchestrator backed by Groq LLM, window memory buffer, and a Gmail tool node to fetch and triage recent inbox messages on demand.",
+      nodes: ["Chat Trigger", "Groq Chat Model", "Window Buffer Memory", "Gmail Tool (getAll)", "Coordinator AI Agent"]
+    },
+    {
+      id: "research-bot",
+      title: "Multi-Agent Research & Document Orchestrator",
+      file: "workflows/research-bot.json",
+      summary: "Coordinator agent enforcing strict tool delegation to specialized ResearchAgent and DocumentAgent sub-workflows via n8n toolWorkflow nodes.",
+      nodes: ["Chat Trigger", "Coordinator AI Agent", "Groq Chat Model", "Buffer Memory", "Sub-Workflow Tool"]
+    }
+  ],
+
   projects: [
     {
       id: "slm-canvas",
-      title: "SLM Canvas — Offline Code Playground",
-      tagline: "Generating React and Tailwind snippets with local small language models",
+      title: "SLM Canvas",
+      tagline: "Offline React & Tailwind playground powered by quantized SLMs",
       category: "AI & SLMs",
-      featured: true,
-      badges: ["Small Language Models", "React", "Tailwind CSS", "Monaco Editor", "Local Inference"],
-      summary: "A personal experiment to run quantized SLMs (Qwen 2.5 Coder) locally and turn prompts into editable React + Tailwind component drafts without relying on cloud APIs.",
-      architecture: "Prompt Input → Local Quantized Model Inference → Syntax Validation → Monaco Editor + Live Preview",
+      badges: ["Qwen 2.5 Coder", "Local Inference", "React", "Monaco Editor"],
+      summary: "Runs quantized small language models locally to generate, syntax-validate, and preview editable React + Tailwind UI components offline.",
+      architecture: "Prompt Input → Quantized SLM Inference → JSX Syntax Validation → Monaco Editor + Live Preview",
       highlights: [
-        "Runs fully on my machine, which made it useful for low-connectivity environments and cost-free testing.",
-        "Added syntax checks before rendering so broken JSX is caught early.",
-        "Used Monaco with a live preview to quickly iterate on generated UI components.",
-        "Exports plain component files that can be reused in other projects."
+        "Operates completely offline for low-connectivity testing and zero inference cost.",
+        "Validates JSX syntax prior to rendering so malformed outputs fail safely.",
+        "Pairs Monaco Editor with live preview and reusable component export."
       ],
       github: "https://github.com/sameul-hasan",
-      demo: null,
-      metrics: "Offline-first prototype"
-    },
-    {
-      id: "skinx",
-      title: "SkinX — AI Dermatology Triage Prototype",
-      tagline: "A concept focused on improving support for South Asian skin tones",
-      category: "AI & HealthTech",
-      featured: true,
-      badges: ["PyTorch", "Computer Vision", "U-Net", "MedSAM", "EfficientNet-B5", "DAAN"],
-      summary: "A hackathon concept for dermatology pre-screening that explored how to reduce classification bias on darker South Asian skin tones across 23 conditions.",
-      architecture: "Image Cleanup → Lesion Segmentation (MedSAM / U-Net) → Classification (EfficientNet-B5) → Domain Adaptation (DAAN) → Triage Output",
-      highlights: [
-        "Started from the problem of dataset bias and tested a segmentation + classification pipeline.",
-        "Combined MedSAM and transfer-learning experiments to compare model behavior across skin tones.",
-        "Planned low-bandwidth delivery paths (PWA and Telegram) for wider accessibility.",
-        "Included a simple progress-tracking idea for monitoring lesion changes over time."
-      ],
-      github: "https://github.com/sameul-hasan",
-      demo: null,
-      metrics: "Hackathon concept • 23 conditions explored"
-    },
-    {
-      id: "shohayok",
-      title: "Shohayok (সহায়ক) — University Document Assistant",
-      tagline: "A bilingual assistant grounded in uploaded academic documents",
-      category: "AI & Agentic Systems",
-      featured: true,
-      badges: ["Gemini API", "RAG", "ElevenLabs", "Bangla NLP", "Google AI Studio"],
-      summary: "A Bangla-English assistant for students that answers questions from uploaded course outlines, notices, and policy documents instead of relying on generic model responses.",
-      architecture: "Document Upload (PDF/OCR) → Chunking + Embeddings → Prompted Gemini Retrieval → Optional Audio Output → Chat UI",
-      highlights: [
-        "Built retrieval constraints so responses stay tied to source documents.",
-        "Supports both Bangla and English queries for day-to-day student use.",
-        "Added audio playback with ElevenLabs for quick listening.",
-        "Designed for long documents like policy handbooks and grading guidelines."
-      ],
-      github: "https://github.com/sameul-hasan",
-      demo: null,
-      metrics: "RAG-based student helper"
+      metrics: "Offline-first"
     },
     {
       id: "icadhi-dashboard",
-      title: "ICADHI 2026 Event Operations Dashboard",
-      tagline: "Registration, QR check-in, and live coordination tools",
+      title: "ICADHI 2026 Operations Dashboard",
+      tagline: "Registration, QR check-in, and live congress coordination",
       category: "Web & Full-Stack",
-      featured: true,
-      badges: ["Full-Stack", "JavaScript", "Firebase Auth", "Firestore", "QR Engine", "FCM"],
-      summary: "Built while serving as Registration Chair to handle signups, QR-based check-in, and operational tracking for ICADHI 2026 in one place.",
-      architecture: "Registration Form → QR Email Dispatch → Scanner App → Firestore Sync → Operations Dashboard",
+      badges: ["Firebase Auth", "Cloud Firestore", "JavaScript", "QR Engine"],
+      summary: "Engineered in one week as Registration Chair to handle attendee signups, QR badge scanning, and live meal/kit tracking for IEEE ICADHI 2026.",
+      architecture: "Registration Intake → QR Email Dispatch → Mobile Scanner → Firestore Sync → Ops Dashboard",
       highlights: [
-        "Delivered a practical internal system within a one-week timeline before the event.",
-        "Used it to coordinate 298 registrations and on-site check-in flow.",
-        "QR scanning replaced manual verification and reduced queue pressure at entry points.",
-        "Included real-time views for meals, kits, and attendance coordination."
+        "Delivered end-to-end within a seven-day pre-conference deadline.",
+        "Coordinated 298 congress registrations and streamlined entry queues.",
+        "Synchronized real-time attendance, kit, and meal counts across volunteers."
       ],
       github: "https://github.com/sameul-hasan",
-      demo: null,
-      metrics: "298 registrations tracked"
+      metrics: "298 users"
+    },
+    {
+      id: "shohayok",
+      title: 'Shohayok (<span lang="bn">সহায়ক</span>)',
+      tagline: "Bilingual university assistant grounded in policy documents",
+      category: "AI & Agentic Systems",
+      badges: ["Gemini API", "RAG", "Bangla NLP", "ElevenLabs"],
+      summary: "Answers Bangla and English student queries strictly from uploaded course outlines, notices, and university policy handbooks.",
+      architecture: "PDF / OCR Ingestion → Chunking + Embeddings → Grounded Gemini Retrieval → Optional Audio Playback",
+      highlights: [
+        "Restricts answers to retrieved institutional documents to prevent hallucinations.",
+        "Supports seamless Bangla and English academic Q&A.",
+        "Integrates optional ElevenLabs voice synthesis for quick listening."
+      ],
+      github: "https://github.com/sameul-hasan",
+      metrics: "Grounded RAG"
+    },
+    {
+      id: "n8n-agent-workflows",
+      title: "Autonomous n8n AI Workflows",
+      tagline: "4 multi-step Groq + LangChain automation pipelines",
+      category: "AI & Agentic Systems",
+      badges: ["n8n", "LangChain Agents", "Groq Llama 3.3", "Gmail & Telegram"],
+      summary: "Four production-ready n8n agent pipelines automating daily coding ideas, Hacker News JSON curation, Gmail inbox triage, and research delegation.",
+      architecture: "Schedule / Chat Trigger → LangChain Agent (Groq) → Memory + Tool Calls → Telegram / File Output",
+      highlights: [
+        "All 4 sanitized n8n JSON definitions are inspectable and downloadable right inside this modal.",
+        "Chains fast Llama 3.1 8B keyword generation with Llama 3.3 70B structured synthesis.",
+        "Covers batch HTTP loops, OAuth Gmail tooling, and sub-workflow orchestration."
+      ],
+      github: "https://github.com/sameul-hasan",
+      metrics: "4 live JSONs",
+      hasWorkflowInspector: true
+    },
+    {
+      id: "skinx",
+      title: "SkinX Triage Prototype",
+      tagline: "Fairness-focused dermatology pre-screening concept",
+      category: "AI & HealthTech",
+      badges: ["PyTorch", "MedSAM", "U-Net", "EfficientNet-B5"],
+      summary: "Hackathon computer-vision pipeline exploring lesion segmentation and domain adaptation across South Asian skin tones for 23 conditions.",
+      architecture: "Image Cleanup → Lesion Segmentation (MedSAM / U-Net) → EfficientNet-B5 + DAAN → Triage Output",
+      highlights: [
+        "Addresses dataset representation gaps on darker Fitzpatrick skin tones.",
+        "Combines MedSAM + U-Net segmentation with transfer-learning experiments.",
+        "Scoped for low-bandwidth PWA and Telegram triage flows."
+      ],
+      github: "https://github.com/sameul-hasan",
+      metrics: "23 conditions"
     },
     {
       id: "fiftheye-ai",
-      title: "FifthEye AI (যাচাই) — Exam Workflow Concept",
-      tagline: "Exploring paper-to-digital grading support for instructors",
+      title: 'FifthEye AI (<span lang="bn">যাচাই</span>)',
+      tagline: "Instructor-in-the-loop paper exam workflow concept",
       category: "AI & Agentic Systems",
-      featured: false,
-      badges: ["RAG", "Vision LLMs", "LMS APIs", "EdTech", "FastAPI"],
-      summary: "An early concept for helping instructors digitize handwritten exam scripts, generate rubric-based draft feedback, and sync results with LMS tools.",
-      architecture: "Script Capture → Vision/OCR Review → RAG-based Answer Matching → Draft Scoring + Feedback → LMS Export",
+      badges: ["Vision LLMs", "RAG", "FastAPI", "EdTech"],
+      summary: "Early concept assisting instructors with handwritten exam digitization, rubric-aligned draft feedback, and LMS score export.",
+      architecture: "Script Capture → Vision / OCR Extraction → Rubric RAG Matching → Draft Feedback → LMS Export",
       highlights: [
-        "Focused on reducing repetitive grading steps rather than replacing instructor judgment.",
-        "Drafts feedback notes alongside score suggestions for faster review.",
-        "Explored bilingual usability for Bangla-medium and English-medium contexts."
+        "Reduces repetitive grading overhead while preserving instructor judgment.",
+        "Generates rubric-mapped feedback notes alongside draft score suggestions.",
+        "Designed for bilingual Bangla and English academic scripts."
       ],
       github: "https://github.com/sameul-hasan",
-      demo: null,
-      metrics: "Early-stage concept"
+      metrics: "Concept"
+    }
+  ],
+
+  skills: [
+    {
+      id: "ai",
+      title: "AI & Agentic Systems",
+      badge: "Applied",
+      items: [
+        { name: "Quantized SLMs & Local Inference", level: "Applied", desc: "Local Qwen 2.5 Coder execution, prompt constraints, and deterministic JSX validation." },
+        { name: "RAG & LLM Orchestration", level: "Applied", desc: "Document-grounded pipelines with Gemini, Groq Llama 3.3, embeddings, and memory buffers." },
+        { name: "Workflow Automation (n8n)", level: "4 Pipelines", desc: "Multi-agent tool calling, batch HTTP scraping loops, Telegram/Gmail triggers." },
+        { name: "Computer Vision & PyTorch", level: "Intermediate", desc: "Segmentation and transfer learning with MedSAM, U-Net, EfficientNet, and OpenCV." }
+      ]
+    },
+    {
+      id: "fullstack",
+      title: "Web & Product Engineering",
+      badge: "Core",
+      items: [
+        { name: "Modern HTML, CSS & JavaScript", level: "Core", desc: "Semantic architecture, native <dialog> & CSS layers, Three.js GLSL shaders." },
+        { name: "Firebase Auth & Cloud Firestore", level: "Shipped", desc: "Live event operations dashboards, QR check-in systems, and real-time sync." },
+        { name: "PHP & Laravel", level: "Certified", desc: "MVC architecture, routing, controllers, and Blade templating." },
+        { name: "Figma UI/UX Systems", level: "Certified", desc: "Wireframing, component libraries, and clean developer handoff." }
+      ]
+    },
+    {
+      id: "languages",
+      title: "Languages & Data",
+      badge: "SQL & Python",
+      items: [
+        { name: "Python", level: "Primary", desc: "PyTorch, FastAPI, NumPy, Pandas, Matplotlib, and automation tooling." },
+        { name: "Relational SQL", level: "Certified", desc: "Multi-table joins, subqueries, set operations, and analytical aggregations." },
+        { name: "Data Engineering", level: "Certified", desc: "ETL pipeline fundamentals, warehousing concepts, and structured storage." },
+        { name: "JavaScript (ES6+), C / C++, Java", level: "Core", desc: "Async browser runtime, data structures in C/C++, and OOP principles in Java." }
+      ]
+    },
+    {
+      id: "cloud",
+      title: "Cloud, Security & Ops",
+      badge: "AWS & Git",
+      items: [
+        { name: "AWS Cloud Security Foundations", level: "AWS Academy", desc: "IAM policies, shared responsibility architecture, and cloud compliance basics." },
+        { name: "Git & GitHub Collaboration", level: "Certified", desc: "Branch workflows, code reviews, merge hygiene, and GitHub Pages deployment." },
+        { name: "Docker & Local Stacks", level: "Proficient", desc: "Containerized environments for APIs and self-hosted automation services." },
+        { name: "Technical Team Leadership", level: "DIURC", desc: "Leading club workshops, robotics competitions, and multi-team event execution." }
+      ]
     }
   ],
 
@@ -104,518 +184,910 @@ const portfolioData = {
       id: "aws-cloud-security",
       title: "AWS Academy Graduate — Cloud Security Foundations",
       issuer: "Amazon Web Services (AWS) Academy",
-      year: "2026",
+      date: "Apr 18, 2026",
       category: "Cloud & Security",
+      credentialId: "20 Hours • Training Badge",
+      verifyUrl: "https://www.credly.com/go/T3nJkWnB",
       image: "certificates/aws-cloud-security.png",
-      skills: ["Cloud Security", "AWS Architecture", "IAM & Compliance", "Cloud Security Foundations"]
-    },
-    {
-      id: "datacamp-machine-learning",
-      title: "Understanding Machine Learning",
-      issuer: "DataCamp",
-      year: "2026",
-      category: "AI & Machine Learning",
-      image: "certificates/datacamp-machine-learning.png",
-      skills: ["Supervised Learning", "Unsupervised Learning", "Model Evaluation", "ML Pipelines"]
-    },
-    {
-      id: "datacamp-intermediate-python",
-      title: "Intermediate Python",
-      issuer: "DataCamp",
-      year: "2026",
-      category: "Programming",
-      image: "certificates/datacamp-intermediate-python.png",
-      skills: ["Matplotlib", "Dictionaries & Pandas", "Logic & Control Flow", "Loops & Scripting"]
-    },
-    {
-      id: "datacamp-intro-python",
-      title: "Introduction to Python",
-      issuer: "DataCamp",
-      year: "2026",
-      category: "Programming",
-      image: "certificates/datacamp-intro-python.png",
-      skills: ["Python Basics", "Functions & Packages", "NumPy Arrays", "Data Manipulation"]
-    },
-    {
-      id: "datacamp-intermediate-sql",
-      title: "Intermediate SQL",
-      issuer: "DataCamp",
-      year: "2026",
-      category: "Databases & SQL",
-      image: "certificates/datacamp-intermediate-sql.png",
-      skills: ["Aggregate Functions", "Subqueries", "Set Operations", "Complex Queries"]
-    },
-    {
-      id: "datacamp-joining-sql",
-      title: "Joining Data in SQL",
-      issuer: "DataCamp",
-      year: "2026",
-      category: "Databases & SQL",
-      image: "certificates/datacamp-joining-sql.png",
-      skills: ["INNER JOIN", "LEFT/RIGHT JOIN", "Set Operations", "Relational Database Queries"]
-    },
-    {
-      id: "datacamp-intro-sql",
-      title: "Introduction to SQL",
-      issuer: "DataCamp",
-      year: "2026",
-      category: "Databases & SQL",
-      image: "certificates/datacamp-intro-sql.png",
-      skills: ["SQL Basics", "Filtering Records", "Sorting & Grouping", "Relational Concepts"]
-    },
-    {
-      id: "datacamp-data-engineering",
-      title: "Understanding Data Engineering",
-      issuer: "DataCamp",
-      year: "2026",
-      category: "Data Engineering",
-      image: "certificates/datacamp-data-engineering.png",
-      skills: ["ETL Pipelines", "Data Warehousing", "Big Data Concepts", "Data Management"]
-    },
-    {
-      id: "datacamp-intro-git",
-      title: "Introduction to Git",
-      issuer: "DataCamp",
-      year: "2026",
-      category: "DevOps & Tools",
-      image: "certificates/datacamp-intro-git.png",
-      skills: ["Git Workflow", "Branching & Merging", "Remotes & GitHub", "Version History"]
-    },
-    {
-      id: "codesignal-webdev",
-      title: "Web Development with HTML, CSS, and JavaScript",
-      issuer: "CodeSignal",
-      year: "2026",
-      category: "Web Development",
-      image: "certificates/codesignal-webdev.png",
-      skills: ["HTML5", "CSS3 Responsive Design", "JavaScript DOM Manipulation", "Frontend Engineering"]
+      width: 1188,
+      height: 918,
+      skills: ["Cloud Security", "IAM & Compliance", "AWS Architecture"]
     },
     {
       id: "codesignal-php-laravel",
       title: "PHP Laravel Basics",
       issuer: "CodeSignal",
-      year: "2026",
-      category: "Web Development",
+      date: "Apr 16, 2026",
+      category: "Web & Design",
+      credentialId: "MVC ToDo App Path",
+      verifyUrl: "https://codesignal.com/learn/certificates/cmmn9k6mb003mld048eobekyu/courses/664",
       image: "certificates/codesignal-php-laravel.png",
-      skills: ["PHP OOP", "Laravel Routing & Controllers", "Blade Templates", "Backend Architecture"]
+      width: 1002,
+      height: 752,
+      skills: ["PHP OOP", "Laravel Routing", "Blade Templates"]
+    },
+    {
+      id: "codesignal-webdev",
+      title: "Web Development with HTML, CSS, and JavaScript",
+      issuer: "CodeSignal",
+      date: "Apr 12, 2026",
+      category: "Web & Design",
+      credentialId: "Full-Stack JS Path",
+      verifyUrl: "https://codesignal.com/learn/certificates/cmmn9k6mb003mld048eobekyu/courses/60",
+      image: "certificates/codesignal-webdev.png",
+      width: 1002,
+      height: 752,
+      skills: ["HTML5", "CSS3 Responsive", "DOM JavaScript"]
+    },
+    {
+      id: "simplilearn-completion",
+      title: "Getting Started with Machine Learning Algorithms",
+      issuer: "Simplilearn SkillUP",
+      date: "Apr 17, 2026",
+      category: "AI & Data",
+      credentialId: "Code: 10116607",
+      verifyUrl: null,
+      image: "certificates/simplilearn-completion.png",
+      width: 1263,
+      height: 893,
+      skills: ["ML Algorithms", "Supervised Models", "Classification"]
+    },
+    {
+      id: "datacamp-joining-sql",
+      title: "Joining Data in SQL",
+      issuer: "DataCamp",
+      date: "Jul 3, 2026",
+      category: "Databases & SQL",
+      credentialId: "#48,659,453 • 4 HRS",
+      verifyUrl: null,
+      image: "certificates/datacamp-joining-sql.png",
+      width: 1350,
+      height: 779,
+      skills: ["INNER & OUTER JOIN", "Set Theory", "Relational Queries"]
+    },
+    {
+      id: "datacamp-intermediate-sql",
+      title: "Intermediate SQL",
+      issuer: "DataCamp",
+      date: "Jul 2, 2026",
+      category: "Databases & SQL",
+      credentialId: "#48,639,037 • 4 HRS",
+      verifyUrl: null,
+      image: "certificates/datacamp-intermediate-sql.png",
+      width: 1350,
+      height: 779,
+      skills: ["Aggregations", "Subqueries", "Grouping & Filtering"]
+    },
+    {
+      id: "datacamp-intro-sql",
+      title: "Introduction to SQL",
+      issuer: "DataCamp",
+      date: "Jul 1, 2026",
+      category: "Databases & SQL",
+      credentialId: "#48,485,481 • 2 HRS",
+      verifyUrl: null,
+      image: "certificates/datacamp-intro-sql.png",
+      width: 1350,
+      height: 779,
+      skills: ["SQL Fundamentals", "Relational Schemas", "Querying"]
+    },
+    {
+      id: "datacamp-data-engineering",
+      title: "Understanding Data Engineering",
+      issuer: "DataCamp",
+      date: "Jun 22, 2026",
+      category: "AI & Data",
+      credentialId: "#48,277,479 • 2 HRS",
+      verifyUrl: null,
+      image: "certificates/datacamp-data-engineering.png",
+      width: 1350,
+      height: 779,
+      skills: ["ETL Pipelines", "Data Warehousing", "Data Architecture"]
+    },
+    {
+      id: "datacamp-intermediate-python",
+      title: "Intermediate Python",
+      issuer: "DataCamp",
+      date: "Mar 14, 2026",
+      category: "Python & Git",
+      credentialId: "#45,323,688 • 4 HRS",
+      verifyUrl: null,
+      image: "certificates/datacamp-intermediate-python.png",
+      width: 1350,
+      height: 779,
+      skills: ["Pandas", "Matplotlib", "Control Flow"]
+    },
+    {
+      id: "datacamp-machine-learning",
+      title: "Understanding Machine Learning",
+      issuer: "DataCamp",
+      date: "Jan 20, 2026",
+      category: "AI & Data",
+      credentialId: "#45,349,816 • 2 HRS",
+      verifyUrl: null,
+      image: "certificates/datacamp-machine-learning.png",
+      width: 1350,
+      height: 779,
+      skills: ["Supervised ML", "Unsupervised ML", "Model Evaluation"]
+    },
+    {
+      id: "datacamp-intro-git",
+      title: "Introduction to Git",
+      issuer: "DataCamp",
+      date: "Jan 20, 2026",
+      category: "Python & Git",
+      credentialId: "#45,675,182 • 2 HRS",
+      verifyUrl: null,
+      image: "certificates/datacamp-intro-git.png",
+      width: 1350,
+      height: 779,
+      skills: ["Git Branching", "Merging", "Version History"]
+    },
+    {
+      id: "datacamp-intro-python",
+      title: "Introduction to Python",
+      issuer: "DataCamp",
+      date: "Dec 30, 2025",
+      category: "Python & Git",
+      credentialId: "#45,288,680 • 4 HRS",
+      verifyUrl: null,
+      image: "certificates/datacamp-intro-python.png",
+      width: 1350,
+      height: 779,
+      skills: ["Python Basics", "Functions", "NumPy Arrays"]
     },
     {
       id: "udemy-figma",
       title: "Figma from Start to Finish: Design Like a Pro",
       issuer: "Udemy",
-      year: "2026",
-      category: "UI/UX Design",
+      date: "Feb 4, 2025",
+      category: "Web & Design",
+      credentialId: "UC-92c356ec-4477-4854-b853-276bf3676dff",
+      verifyUrl: "https://ude.my/UC-92c356ec-4477-4854-b853-276bf3676dff",
       image: "certificates/udemy-figma.png",
-      skills: ["UI/UX Design", "Wireframing & Prototyping", "Design Systems", "Component Architecture"]
-    },
-    {
-      id: "simplilearn-completion",
-      title: "Professional Skills Certificate",
-      issuer: "Simplilearn",
-      year: "2026",
-      category: "Professional Growth",
-      image: "certificates/simplilearn-completion.png",
-      skills: ["Professional Development", "Technology Fundamentals", "Technical Upskilling"]
+      width: 2400,
+      height: 1785,
+      skills: ["UI/UX Design", "Prototyping", "Design Systems"]
     }
-  ],
-
-  skills: {
-    ai: [
-      { name: "Quantized SLMs & Local Inference", level: "Applied", desc: "Hands-on work with local model runs, prompt constraints, and output validation" },
-      { name: "Computer Vision & PyTorch", level: "Advanced", desc: "Model experimentation with MedSAM, U-Net, EfficientNet, and OpenCV pipelines" },
-      { name: "RAG & LLM Agents", level: "Applied", desc: "Building document-grounded assistants with embeddings, retrieval, and prompt design" },
-      { name: "Workflow Automation (n8n)", level: "Applied", desc: "Automating Telegram/Gmail workflows with webhooks, schedulers, and AI nodes" }
-    ],
-    fullstack: [
-      { name: "HTML5, Vanilla JS & Modern CSS", level: "Core", desc: "Responsive interfaces, DOM interactions, and accessible frontend behavior" },
-      { name: "Tailwind CSS", level: "Applied", desc: "Component styling, responsive layout systems, and theme customization" },
-      { name: "Node.js & Express", level: "Proficient", desc: "REST APIs, middleware patterns, auth basics, and service integration" },
-      { name: "PHP & Laravel", level: "Proficient", desc: "MVC app development with Blade templates and relational data models" }
-    ],
-    languages: [
-      { name: "Python", level: "Primary", desc: "PyTorch, FastAPI, NumPy, Pandas, automation scripting" },
-      { name: "JavaScript / ES6+", level: "Primary", desc: "Modern frontend logic, asynchronous flows, APIs" },
-      { name: "C / C++", level: "Foundational", desc: "Memory management, data structures, low-level algorithms" },
-      { name: "Java", level: "Academic", desc: "Object-oriented software engineering principles and design patterns" }
-    ],
-    cloud: [
-      { name: "AWS Cloud Security", level: "Certified", desc: "IAM, shared responsibility basics, and practical cloud security foundations" },
-      { name: "Firebase Suite", level: "Applied", desc: "Auth, Firestore, Cloud Functions, and push notifications for app workflows" },
-      { name: "Docker & Containers", level: "Proficient", desc: "Container-based local development and reproducible environment setup" },
-      { name: "Git & GitHub Actions", level: "Daily Use", desc: "Branch-based collaboration, pull requests, and CI workflow familiarity" }
-    ]
-  }
+  ]
 };
 
-// 1. Typewriter Effect in Hero
-const roles = [
-  "Software Engineering student at DIU",
-  "Full-stack web developer",
-  "Builder of practical AI-assisted tools",
-  "President, DIU Robotics Club"
-];
+const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+const canHoverQuery = window.matchMedia("(hover: hover)");
 
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const typewriterEl = document.getElementById("typewriter-text");
-let roleIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
+const state = {
+  projectCategory: "All",
+  skillCategory: "all",
+  certCategory: "All"
+};
 
-function typeRole() {
-  if (!typewriterEl) return;
+function escapeHtml(text) {
+  return String(text)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
 
-  if (prefersReducedMotion) {
-    typewriterEl.textContent = roles[0];
+function initTypewriter() {
+  const el = document.getElementById("typewriter-text");
+  if (!el) return;
+
+  const roles = [
+    "Software Engineering student at DIU",
+    "President, DIU Robotics Club",
+    "Full-stack web & Firebase systems builder",
+    "Applied AI, RAG & n8n workflow developer"
+  ];
+
+  let roleIdx = 0;
+  let charIdx = roles[0].length;
+  let deleting = true;
+  let timerId = 0;
+
+  function schedule(delay) {
+    window.clearTimeout(timerId);
+    if (reducedMotionQuery.matches || window.__portfolioMotionPaused) return;
+    timerId = window.setTimeout(tick, delay);
+  }
+
+  function tick() {
+    if (reducedMotionQuery.matches || window.__portfolioMotionPaused) return;
+    const current = roles[roleIdx];
+    charIdx += deleting ? -1 : 1;
+    el.textContent = current.slice(0, charIdx);
+
+    let delay = deleting ? 34 : 62;
+    if (!deleting && charIdx === current.length) {
+      delay = 2000;
+      deleting = true;
+    } else if (deleting && charIdx === 0) {
+      deleting = false;
+      roleIdx = (roleIdx + 1) % roles.length;
+      delay = 320;
+    }
+    schedule(delay);
+  }
+
+  window.addEventListener("portfolio:motionchange", (event) => {
+    if (event.detail?.paused) {
+      window.clearTimeout(timerId);
+      el.textContent = roles[roleIdx];
+      charIdx = roles[roleIdx].length;
+      deleting = true;
+    } else {
+      schedule(900);
+    }
+  });
+
+  schedule(1800);
+}
+
+// Dark-first theme toggle supporting <meta name="color-scheme" content="dark light">
+function initThemeToggle() {
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  const toggleBtn = document.getElementById("theme-toggle");
+  if (!meta || !toggleBtn) return;
+
+  const mediaQuery = window.matchMedia("(prefers-color-scheme: light)");
+
+  const getStoredScheme = () => {
+    try {
+      const value = localStorage.getItem("color-scheme");
+      return value === "light" || value === "dark" ? value : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const getSystemScheme = () => (mediaQuery.matches ? "light" : "dark");
+
+  const applyStored = (stored) => {
+    meta.content = stored ?? "dark light";
+  };
+
+  toggleBtn.addEventListener("click", () => {
+    const systemScheme = getSystemScheme();
+    const currentRendered = getStoredScheme() ?? systemScheme;
+    const targetScheme = currentRendered === "dark" ? "light" : "dark";
+
+    if (targetScheme === systemScheme) {
+      try {
+        localStorage.removeItem("color-scheme");
+      } catch {}
+      applyStored(null);
+    } else {
+      try {
+        localStorage.setItem("color-scheme", targetScheme);
+      } catch {}
+      applyStored(targetScheme);
+    }
+  });
+
+  window.addEventListener("storage", (event) => {
+    if (event.key === "color-scheme") {
+      applyStored(getStoredScheme());
+    }
+  });
+}
+
+function initScrollspy() {
+  const navLinks = document.querySelectorAll(".primary-nav-list a");
+  if (!navLinks.length) return;
+
+  if (CSS.supports("scroll-target-group: auto")) {
+    const syncAriaCurrent = () => {
+      const currentLink = document.querySelector(".primary-nav-list a:target-current");
+      navLinks.forEach((link) => {
+        link.setAttribute("aria-current", link === currentLink ? "true" : "false");
+      });
+    };
+    syncAriaCurrent();
+    document.addEventListener("scrollend", syncAriaCurrent);
     return;
   }
 
-  const currentRole = roles[roleIndex];
-  if (isDeleting) {
-    typewriterEl.textContent = currentRole.substring(0, charIndex - 1);
-    charIndex--;
-  } else {
-    typewriterEl.textContent = currentRole.substring(0, charIndex + 1);
-    charIndex++;
-  }
+  const sections = document.querySelectorAll("main section[id]");
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const id = entry.target.getAttribute("id");
+        navLinks.forEach((link) => {
+          const active = link.getAttribute("href") === `#${id}`;
+          link.classList.toggle("target-current", active);
+          link.setAttribute("aria-current", String(active));
+        });
+      });
+    },
+    { rootMargin: "-45% 0px -45% 0px", threshold: 0 }
+  );
 
-  let speed = isDeleting ? 40 : 70;
-  if (!isDeleting && charIndex === currentRole.length) {
-    speed = 1800;
-    isDeleting = true;
-  } else if (isDeleting && charIndex === 0) {
-    isDeleting = false;
-    roleIndex = (roleIndex + 1) % roles.length;
-    speed = 350;
-  }
-
-  setTimeout(typeRole, speed);
+  sections.forEach((section) => observer.observe(section));
 }
 
-// 2. Navigation
-function initNavigation() {
-  const navbar = document.getElementById("navbar");
-  const mobileToggle = document.getElementById("mobile-menu-toggle");
-  const mobileMenu = document.getElementById("mobile-menu");
-  const navLinks = document.querySelectorAll(".nav-link");
-  const sectionIds = ["about", "skills", "projects", "contact"];
+function initNavigationDrawer() {
+  const drawer = document.getElementById("nav-drawer");
+  const openBtn = document.getElementById("drawer-open");
+  const closeBtn = document.getElementById("drawer-close");
+  if (!drawer || !openBtn || !closeBtn) return;
 
-  window.addEventListener("scroll", () => {
-    if (!navbar) return;
+  const scroller = drawer.querySelector(".Drawer-scroller");
+  const sheet = drawer.querySelector(".Drawer-sheet");
+  if (!scroller || !sheet) return;
 
-    if (window.scrollY > 30) {
-      navbar.classList.add("shadow-md");
-    } else {
-      navbar.classList.remove("shadow-md");
+  let pendingTargetId = null;
+
+  async function openDrawer() {
+    drawer.showModal();
+    if (!CSS.supports("scroll-initial-target", "nearest")) {
+      scroller.scrollTo({ left: scroller.offsetWidth, behavior: "instant" });
+      await new Promise((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(resolve))
+      );
     }
+    scroller.scrollTo({ left: 0, behavior: "auto" });
+  }
 
-    const scrollPos = window.scrollY + 180;
-    sectionIds.forEach(id => {
-      const section = document.getElementById(id);
-      if (!section) return;
+  function closeDrawer() {
+    scroller.scrollTo({ left: scroller.offsetWidth, behavior: "auto" });
+  }
 
-      const inView = scrollPos >= section.offsetTop && scrollPos < section.offsetTop + section.offsetHeight;
-      navLinks.forEach(link => {
-        if (link.getAttribute("href") === `#${id}`) {
-          link.classList.toggle("text-slate-950", inView);
-          link.classList.toggle("text-slate-700", !inView);
-        }
-      });
+  function onDrawerOpened() {
+    openBtn.setAttribute("aria-expanded", "true");
+  }
+
+  function onDrawerClosed() {
+    if (drawer.open) drawer.close();
+    openBtn.setAttribute("aria-expanded", "false");
+
+    if (pendingTargetId) {
+      const targetEl = document.getElementById(pendingTargetId);
+      pendingTargetId = null;
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: reducedMotionQuery.matches ? "auto" : "smooth" });
+        targetEl.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  if (!CSS.supports("animation-timeline: scroll()")) {
+    scroller.addEventListener("scroll", () => {
+      const width = sheet.offsetWidth || 1;
+      const ratio = Math.max(0, Math.min(1, 1 - scroller.scrollLeft / width));
+      drawer.style.setProperty("--drawer-backdrop", ratio.toFixed(3));
     });
+  }
+
+  const visibleThreshold = Math.min(0.05, 1 / Math.max(window.innerWidth, 320));
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const entry = entries.at(-1);
+      if (!entry) return;
+      if (entry.intersectionRatio < visibleThreshold && drawer.open) {
+        onDrawerClosed();
+      } else if (entry.intersectionRatio >= 0.98 && drawer.open) {
+        onDrawerOpened();
+      }
+    },
+    { root: drawer, threshold: [visibleThreshold, 0.98] }
+  );
+  observer.observe(sheet);
+
+  openBtn.addEventListener("click", openDrawer);
+  closeBtn.addEventListener("click", closeDrawer);
+
+  drawer.addEventListener("click", (event) => {
+    if (!sheet.contains(event.target)) closeDrawer();
   });
 
-  if (mobileToggle && mobileMenu) {
-    mobileToggle.addEventListener("click", () => {
-      const expanded = mobileToggle.getAttribute("aria-expanded") === "true";
-      mobileToggle.setAttribute("aria-expanded", String(!expanded));
-      mobileMenu.classList.toggle("hidden");
-    });
+  drawer.addEventListener("cancel", (event) => {
+    if (event.cancelable) {
+      event.preventDefault();
+      closeDrawer();
+    }
+  });
 
-    mobileMenu.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        mobileToggle.setAttribute("aria-expanded", "false");
-        mobileMenu.classList.add("hidden");
-      });
+  sheet.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      pendingTargetId = link.getAttribute("href").slice(1);
+      closeDrawer();
+    });
+  });
+}
+
+let supportsDisplayTransition;
+function canTransitionDisplay() {
+  if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+  if (!window.CSS?.supports?.("transition-behavior", "allow-discrete") || !document.body) {
+    return false;
+  }
+  const probe = document.createElement("div");
+  probe.style.cssText = "transition: display 1s allow-discrete !important; display: block;";
+  document.body.appendChild(probe);
+  getComputedStyle(probe).display;
+  probe.style.display = "none";
+  supportsDisplayTransition = getComputedStyle(probe).display === "block";
+  probe.remove();
+  return supportsDisplayTransition;
+}
+
+function supportsTopLayerExit() {
+  return Boolean(window.CSS?.supports?.("overlay", "auto") && canTransitionDisplay());
+}
+
+async function closeTopLayer(dialogEl) {
+  if (!dialogEl.open) return;
+  if (!supportsTopLayerExit()) {
+    dialogEl.setAttribute("data-closing", "");
+    const animations = dialogEl.getAnimations({ subtree: true });
+    if (animations.length > 0) {
+      await Promise.race([
+        Promise.allSettled(animations.map((a) => a.finished)),
+        new Promise((resolve) => window.setTimeout(resolve, 1200))
+      ]);
+    }
+    if (!dialogEl.hasAttribute("data-closing")) return;
+    dialogEl.removeAttribute("data-closing");
+  }
+  dialogEl.close();
+}
+
+function initModalController() {
+  const modal = document.getElementById("detail-modal");
+  const closeBtn = document.getElementById("modal-close-btn");
+  if (!modal || !closeBtn) return;
+
+  closeBtn.addEventListener("click", () => closeTopLayer(modal));
+
+  modal.addEventListener("cancel", (event) => {
+    if (event.cancelable) {
+      event.preventDefault();
+      closeTopLayer(modal);
+    }
+  });
+
+  modal.addEventListener("close", () => {
+    modal.removeAttribute("data-closing");
+    modal.returnValue = "";
+  });
+
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    let pressedOutside = false;
+    const isOutside = (event) => {
+      const rect = modal.getBoundingClientRect();
+      return (
+        event.clientX < rect.left ||
+        event.clientX > rect.right ||
+        event.clientY < rect.top ||
+        event.clientY > rect.bottom
+      );
+    };
+    modal.addEventListener("pointerdown", (event) => {
+      pressedOutside = isOutside(event);
+    });
+    modal.addEventListener("pointerup", (event) => {
+      if (pressedOutside && isOutside(event)) {
+        closeTopLayer(modal);
+      }
+      pressedOutside = false;
     });
   }
 }
 
-// 3. Projects Category Filter & Rendering
-let currentProjectCategory = "All";
+function initCardSpatialHover() {
+  document.addEventListener(
+    "pointermove",
+    (event) => {
+      if (!canHoverQuery.matches || reducedMotionQuery.matches || window.__portfolioMotionPaused) return;
+      const card = event.target.closest(".interactive-card");
+      if (!card) return;
 
-function projectCardTemplate(project) {
-  const badges = project.badges.slice(0, 4).map(badge => `
-    <span class="rounded-md border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-600">${badge}</span>
-  `).join("");
+      const rect = card.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      const nx = x / Math.max(rect.width, 1) - 0.5;
+      const ny = y / Math.max(rect.height, 1) - 0.5;
 
-  return `
-    <article class="glass-card interactive-card rounded-2xl p-5 sm:p-6" data-reveal-item>
-      <div class="flex items-start justify-between gap-3">
-        <span class="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-medium text-slate-600">${project.category}</span>
-        <span class="text-[11px] font-mono text-slate-500">${project.metrics}</span>
-      </div>
+      card.style.setProperty("--mx", `${x.toFixed(0)}px`);
+      card.style.setProperty("--my", `${y.toFixed(0)}px`);
+      card.style.setProperty("--rx", `${(-ny * 3.8).toFixed(2)}deg`);
+      card.style.setProperty("--ry", `${(nx * 3.8).toFixed(2)}deg`);
+    },
+    { passive: true }
+  );
 
-      <h3 class="mt-4 font-display text-xl font-bold text-slate-900">${project.title}</h3>
-      <p class="mt-1 text-xs font-mono text-slate-500">${project.tagline}</p>
-      <p class="mt-3 text-sm leading-relaxed text-slate-700">${project.summary}</p>
-
-      <div class="mt-4 flex flex-wrap gap-2">${badges}</div>
-
-      <div class="mt-5 flex items-center justify-between gap-3 border-t border-slate-200 pt-4">
-        <button onclick="openProjectModal('${project.id}')" class="text-sm font-semibold text-slate-800 hover:text-slate-950">
-          View Details
-        </button>
-        <a href="${project.github}" target="_blank" rel="noreferrer" class="rounded-lg border border-slate-300 bg-white p-2 text-slate-700 transition hover:border-slate-400 hover:text-slate-900" aria-label="View ${project.title} on GitHub">
-          <i data-lucide="github" class="h-4 w-4"></i>
-        </a>
-      </div>
-    </article>
-  `;
+  document.addEventListener(
+    "pointerout",
+    (event) => {
+      const card = event.target.closest?.(".interactive-card");
+      if (!card || card.contains(event.relatedTarget)) return;
+      card.style.setProperty("--rx", "0deg");
+      card.style.setProperty("--ry", "0deg");
+    },
+    { passive: true }
+  );
 }
 
 function renderProjects() {
   const container = document.getElementById("projects-grid");
   if (!container) return;
 
-  const filtered = currentProjectCategory === "All"
-    ? portfolioData.projects
-    : portfolioData.projects.filter(project => project.category === currentProjectCategory);
+  const list =
+    state.projectCategory === "All"
+      ? portfolioData.projects
+      : portfolioData.projects.filter((p) => p.category === state.projectCategory);
 
-  container.innerHTML = filtered.map(projectCardTemplate).join("");
-  lucide.createIcons();
-}
+  container.innerHTML = list
+    .map(
+      (project, idx) => `
+      <article class="surface-card interactive-card project-card">
+        <div class="project-card-top">
+          <span>0${idx + 1} / ${escapeHtml(project.category)}</span>
+          <span>${escapeHtml(project.metrics)}</span>
+        </div>
 
-function updateTabStyles(tabs, activeTab, activeClasses, inactiveClasses) {
-  tabs.forEach(tab => {
-    tab.classList.remove(...activeClasses);
-    tab.classList.remove(...inactiveClasses);
-    tab.classList.add(...inactiveClasses);
-    tab.setAttribute("aria-selected", "false");
-  });
-  activeTab.classList.remove(...inactiveClasses);
-  activeTab.classList.add(...activeClasses);
-  activeTab.setAttribute("aria-selected", "true");
-}
+        <h3 class="project-title">${project.title}</h3>
+        <p class="project-tagline">${escapeHtml(project.tagline)}</p>
+        <p class="project-summary">${escapeHtml(project.summary)}</p>
 
-function initProjectFilter() {
-  const tabs = document.querySelectorAll(".project-tab");
-  const activeClasses = ["bg-slate-900", "text-white", "border", "border-slate-900"];
-  const inactiveClasses = ["border", "border-slate-300", "bg-white", "text-slate-700"];
-
-  tabs.forEach(tab => {
-    tab.addEventListener("click", () => {
-      currentProjectCategory = tab.getAttribute("data-category") || "All";
-      updateTabStyles(tabs, tab, activeClasses, inactiveClasses);
-      renderProjects();
-      initInteractiveCards();
-    });
-  });
-}
-
-// 4. Project Modal
-function openProjectModal(projectId) {
-  const project = portfolioData.projects.find(item => item.id === projectId);
-  if (!project) return;
-
-  const modal = document.getElementById("project-modal");
-  const content = document.getElementById("project-modal-content");
-  if (!modal || !content) return;
-
-  content.innerHTML = `
-    <div class="space-y-5">
-      <div class="flex items-center justify-between gap-3">
-        <span class="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600">${project.category}</span>
-        <span class="text-xs font-mono text-slate-500">${project.metrics}</span>
-      </div>
-
-      <div>
-        <h3 id="project-modal-title" class="font-display text-2xl font-bold text-slate-900">${project.title}</h3>
-        <p class="mt-1 text-sm text-slate-600">${project.tagline}</p>
-      </div>
-
-      <p class="text-sm leading-relaxed text-slate-700">${project.summary}</p>
-
-      <div>
-        <h4 class="text-xs font-semibold uppercase tracking-wide text-slate-500">Architecture</h4>
-        <p class="mt-2 rounded-xl border border-slate-200 bg-white p-3 text-sm text-slate-700">${project.architecture}</p>
-      </div>
-
-      <div>
-        <h4 class="text-xs font-semibold uppercase tracking-wide text-slate-500">Highlights</h4>
-        <ul class="mt-2 space-y-2 text-sm text-slate-700">
-          ${project.highlights.map(item => `<li class="flex gap-2"><span aria-hidden="true">•</span><span>${item}</span></li>`).join("")}
+        <ul class="tag-list" role="list" aria-label="Technologies used">
+          ${project.badges.map((b) => `<li class="tag-chip">${escapeHtml(b)}</li>`).join("")}
         </ul>
-      </div>
 
-      <div class="flex flex-wrap gap-2">
-        ${project.badges.map(badge => `<span class="rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-600">${badge}</span>`).join("")}
-      </div>
+        <div class="project-card-footer">
+          <button type="button" class="card-action-link" data-open-project="${escapeHtml(project.id)}">
+            <span>${project.hasWorkflowInspector ? "Inspect 4 Workflows" : "Case Study"}</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <a href="${escapeHtml(project.github)}" target="_blank" rel="noreferrer" class="icon-btn" aria-label="View ${escapeHtml(project.title.replace(/<[^>]+>/g, ""))} on GitHub">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+              <path d="M9 18c-4.51 2-5-2-7-2"/>
+            </svg>
+          </a>
+        </div>
+      </article>
+    `
+    )
+    .join("");
+}
 
-      <div class="flex items-center justify-between gap-3 border-t border-slate-200 pt-4">
-        <a href="${project.github}" target="_blank" rel="noreferrer" class="rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800">View GitHub</a>
-        <button onclick="closeProjectModal()" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-800 hover:border-slate-400">Close</button>
+async function loadWorkflowPreview(workflowId) {
+  const wf = portfolioData.workflows.find((item) => item.id === workflowId);
+  const summaryEl = document.getElementById("wf-summary");
+  const nodesEl = document.getElementById("wf-nodes");
+  const codeEl = document.getElementById("wf-json-code");
+  const downloadEl = document.getElementById("wf-download-link");
+  if (!wf || !summaryEl || !nodesEl || !codeEl || !downloadEl) return;
+
+  summaryEl.textContent = wf.summary;
+  nodesEl.innerHTML = wf.nodes.map((node) => `<li class="tag-chip">${escapeHtml(node)}</li>`).join("");
+  downloadEl.href = wf.file;
+  downloadEl.setAttribute("download", wf.file.split("/").pop());
+  codeEl.textContent = "Loading sanitized n8n workflow JSON...";
+
+  try {
+    const response = await fetch(wf.file);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const parsed = await response.json();
+    codeEl.textContent = JSON.stringify(parsed, null, 2);
+  } catch {
+    codeEl.textContent = JSON.stringify(
+      {
+        name: wf.title,
+        file: wf.file,
+        pipelineNodes: wf.nodes,
+        note: "Open via http://localhost:8000 to fetch the full bundled JSON file."
+      },
+      null,
+      2
+    );
+  }
+}
+
+function openProjectModal(projectId) {
+  const project = portfolioData.projects.find((item) => item.id === projectId);
+  const modal = document.getElementById("detail-modal");
+  const eyebrow = document.getElementById("modal-eyebrow");
+  const title = document.getElementById("modal-title");
+  const body = document.getElementById("modal-body");
+  if (!project || !modal || !eyebrow || !title || !body) return;
+
+  eyebrow.textContent = `${project.category} • ${project.metrics}`;
+  title.innerHTML = project.title;
+
+  const workflowInspectorHtml = project.hasWorkflowInspector
+    ? `
+      <section>
+        <h2 class="modal-section-label">Bundled n8n Workflow Pipelines (Sanitized)</h2>
+        <div class="workflow-switcher" role="group" aria-label="Select n8n workflow">
+          ${portfolioData.workflows
+            .map(
+              (wf, idx) => `
+              <button type="button" class="filter-chip" data-wf-id="${escapeHtml(wf.id)}" aria-pressed="${idx === 0 ? "true" : "false"}">
+                ${escapeHtml(wf.title)}
+              </button>
+            `
+            )
+            .join("")}
+        </div>
+        <p id="wf-summary" class="project-summary"></p>
+        <ul id="wf-nodes" class="tag-list" role="list" aria-label="Workflow nodes"></ul>
+        <figure class="code-figure" style="margin-top: 0.9rem;">
+          <figcaption id="wf-code-caption" class="modal-section-label">Sanitized n8n JSON Definition</figcaption>
+          <pre class="code-block-pre" role="region" aria-labelledby="wf-code-caption" tabindex="0"><code id="wf-json-code">Loading...</code></pre>
+        </figure>
+      </section>
+    `
+    : "";
+
+  body.innerHTML = `
+    <p>${escapeHtml(project.summary)}</p>
+
+    <div>
+      <h2 class="modal-section-label">System Flow</h2>
+      <p class="modal-arch-box">${escapeHtml(project.architecture)}</p>
+    </div>
+
+    <div>
+      <h2 class="modal-section-label">Engineering Highlights</h2>
+      <ul class="modal-highlights" role="list">
+        ${project.highlights.map((item) => `<li><span>${escapeHtml(item)}</span></li>`).join("")}
+      </ul>
+    </div>
+
+    ${workflowInspectorHtml}
+
+    <div>
+      <h2 class="modal-section-label">Technologies</h2>
+      <ul class="tag-list" role="list">
+        ${project.badges.map((badge) => `<li class="tag-chip">${escapeHtml(badge)}</li>`).join("")}
+      </ul>
+    </div>
+
+    <div class="modal-footer">
+      <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
+        <a href="${escapeHtml(project.github)}" target="_blank" rel="noreferrer" class="btn btn-primary">GitHub Profile</a>
+        ${project.hasWorkflowInspector ? `<a id="wf-download-link" href="${escapeHtml(portfolioData.workflows[0].file)}" download class="btn btn-secondary">Download JSON</a>` : ""}
       </div>
+      <button type="button" class="btn btn-ghost" data-close-modal>Close</button>
     </div>
   `;
 
-  modal.classList.remove("hidden");
-  modal.classList.add("flex");
-  document.body.style.overflow = "hidden";
-  lucide.createIcons();
+  modal.showModal();
+
+  if (project.hasWorkflowInspector) {
+    loadWorkflowPreview(portfolioData.workflows[0].id);
+  }
 }
 
-function closeProjectModal() {
-  const modal = document.getElementById("project-modal");
-  if (!modal) return;
-  modal.classList.add("hidden");
-  modal.classList.remove("flex");
-  document.body.style.overflow = "";
-}
-
-// 5. Skills
-function renderSkills(category) {
+function renderSkills() {
   const container = document.getElementById("skills-display-grid");
   if (!container) return;
 
-  const skills = portfolioData.skills[category] || [];
-  container.innerHTML = skills.map(skill => `
-    <article class="glass-card interactive-card rounded-2xl p-5" data-reveal-item>
-      <div class="flex items-center justify-between gap-3">
-        <h3 class="font-semibold text-slate-900">${skill.name}</h3>
-        <span class="rounded-full border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-600">${skill.level}</span>
-      </div>
-      <p class="mt-2 text-sm leading-relaxed text-slate-700">${skill.desc}</p>
-    </article>
-  `).join("");
+  const groups =
+    state.skillCategory === "all"
+      ? portfolioData.skills
+      : portfolioData.skills.filter((g) => g.id === state.skillCategory);
+
+  container.innerHTML = groups
+    .map(
+      (group) => `
+      <article class="skill-domain">
+        <div class="skill-domain-head">
+          <h3>${escapeHtml(group.title)}</h3>
+          <span class="skill-domain-badge">${escapeHtml(group.badge)}</span>
+        </div>
+        <ul role="list">
+          ${group.items
+            .map(
+              (skill) => `
+              <li class="skill-row">
+                <div class="skill-row-head">
+                  <span class="skill-name">${escapeHtml(skill.name)}</span>
+                  <span class="skill-level">${escapeHtml(skill.level)}</span>
+                </div>
+                <p class="skill-desc">${escapeHtml(skill.desc)}</p>
+              </li>
+            `
+            )
+            .join("")}
+        </ul>
+      </article>
+    `
+    )
+    .join("");
 }
 
-function initSkillsTabs() {
-  const tabs = document.querySelectorAll(".skill-tab");
-  const activeClasses = ["bg-slate-900", "text-white"];
-  const inactiveClasses = ["border", "border-slate-300", "bg-white", "text-slate-700"];
+function renderCertificates() {
+  const container = document.getElementById("certificates-grid");
+  if (!container) return;
 
-  tabs.forEach(tab => {
-    tab.addEventListener("click", () => {
-      updateTabStyles(tabs, tab, activeClasses, inactiveClasses);
-      renderSkills(tab.getAttribute("data-category") || "ai");
-      initInteractiveCards();
+  const list =
+    state.certCategory === "All"
+      ? portfolioData.certificates
+      : portfolioData.certificates.filter((cert) => cert.category === state.certCategory);
+
+  container.innerHTML = list
+    .map(
+      (cert) => `
+      <article class="surface-card interactive-card cert-card">
+        <button type="button" class="cert-thumb-btn" data-open-cert="${escapeHtml(cert.id)}" aria-label="Inspect ${escapeHtml(cert.title)} certificate">
+          <img
+            src="${escapeHtml(cert.image)}"
+            alt="${escapeHtml(cert.title)} certificate issued by ${escapeHtml(cert.issuer)}"
+            width="${cert.width}"
+            height="${cert.height}"
+            loading="lazy"
+          >
+        </button>
+
+        <div class="cert-body">
+          <div class="cert-meta-row">
+            <span>${escapeHtml(cert.category)}</span>
+            <span>${escapeHtml(cert.date)}</span>
+          </div>
+
+          <h3 class="cert-title">${escapeHtml(cert.title)}</h3>
+          <p class="cert-issuer">${escapeHtml(cert.issuer)}</p>
+
+          <div class="cert-footer">
+            <button type="button" class="card-action-link" data-open-cert="${escapeHtml(cert.id)}">Inspect</button>
+            ${
+              cert.verifyUrl
+                ? `<a href="${escapeHtml(cert.verifyUrl)}" target="_blank" rel="noreferrer" class="card-action-link">Verify ↗</a>`
+                : `<span class="skill-level">${escapeHtml(cert.credentialId.split("•")[0].trim())}</span>`
+            }
+          </div>
+        </div>
+      </article>
+    `
+    )
+    .join("");
+}
+
+function openCertificateModal(certId) {
+  const cert = portfolioData.certificates.find((item) => item.id === certId);
+  const modal = document.getElementById("detail-modal");
+  const eyebrow = document.getElementById("modal-eyebrow");
+  const title = document.getElementById("modal-title");
+  const body = document.getElementById("modal-body");
+  if (!cert || !modal || !eyebrow || !title || !body) return;
+
+  eyebrow.textContent = `${cert.issuer} • ${cert.date}`;
+  title.textContent = cert.title;
+
+  body.innerHTML = `
+    <figure class="modal-cert-image-wrap">
+      <img src="${escapeHtml(cert.image)}" alt="${escapeHtml(cert.title)} certificate" width="${cert.width}" height="${cert.height}">
+    </figure>
+
+    <div class="cert-meta-row">
+      <span class="badge">${escapeHtml(cert.category)}</span>
+      <span class="badge">${escapeHtml(cert.credentialId)}</span>
+    </div>
+
+    <ul class="tag-list" role="list">
+      ${cert.skills.map((skill) => `<li class="tag-chip">${escapeHtml(skill)}</li>`).join("")}
+    </ul>
+
+    <div class="modal-footer">
+      ${
+        cert.verifyUrl
+          ? `<a href="${escapeHtml(cert.verifyUrl)}" target="_blank" rel="noreferrer" class="btn btn-primary">Verify Credential ↗</a>`
+          : `<span class="badge">Official Certificate</span>`
+      }
+      <button type="button" class="btn btn-ghost" data-close-modal>Close</button>
+    </div>
+  `;
+
+  modal.showModal();
+}
+
+function bindFilterGroup(groupId, onSelect) {
+  const group = document.getElementById(groupId);
+  if (!group) return;
+
+  group.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-category]");
+    if (!button) return;
+
+    group.querySelectorAll("button[data-category]").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn === button));
     });
+    onSelect(button.dataset.category);
+  });
+}
+
+function initInteractions() {
+  const modal = document.getElementById("detail-modal");
+
+  bindFilterGroup("project-filters", (category) => {
+    state.projectCategory = category || "All";
+    renderProjects();
   });
 
-  renderSkills("ai");
-}
+  bindFilterGroup("skill-filters", (category) => {
+    state.skillCategory = category || "all";
+    renderSkills();
+  });
 
-// 6. Copy Email CTA
-function initEmailCopy() {
-  const button = document.getElementById("copy-email-btn");
-  const feedback = document.getElementById("copy-feedback-text");
-  if (!button) return;
+  bindFilterGroup("certificate-filters", (category) => {
+    state.certCategory = category || "All";
+    renderCertificates();
+  });
 
-  button.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText("sameulhasanbd@gmail.com");
-      if (feedback) {
-        feedback.textContent = "Copied";
-        setTimeout(() => {
-          feedback.textContent = "Copy Email";
-        }, 1800);
-      }
-    } catch (error) {
-      if (feedback) feedback.textContent = "Copy unavailable";
+  document.addEventListener("click", (event) => {
+    const projectBtn = event.target.closest("[data-open-project]");
+    if (projectBtn) {
+      openProjectModal(projectBtn.dataset.openProject);
+      return;
+    }
+
+    const certBtn = event.target.closest("[data-open-cert]");
+    if (certBtn) {
+      openCertificateModal(certBtn.dataset.openCert);
+      return;
+    }
+
+    const wfBtn = event.target.closest("[data-wf-id]");
+    if (wfBtn) {
+      const switcher = wfBtn.closest(".workflow-switcher");
+      switcher?.querySelectorAll("[data-wf-id]").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn === wfBtn));
+      });
+      loadWorkflowPreview(wfBtn.dataset.wfId);
+      return;
+    }
+
+    if (event.target.closest("[data-close-modal]") && modal) {
+      closeTopLayer(modal);
     }
   });
 }
 
-// 7. Back To Top
-function initBackToTop() {
-  const button = document.getElementById("back-to-top-btn");
-  if (!button) return;
+function initUtilities() {
+  const copyBtn = document.getElementById("copy-email-btn");
+  const copyText = document.getElementById("copy-feedback-text");
+  const liveRegion = document.getElementById("copy-status-live");
 
-  button.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
-  });
-}
-
-// 8. GSAP Motion System
-function initInteractiveCards() {
-  if (prefersReducedMotion || !window.gsap) return;
-
-  document.querySelectorAll(".interactive-card").forEach(card => {
-    if (card.dataset.gsapBound === "true") return;
-    card.dataset.gsapBound = "true";
-
-    card.addEventListener("mouseenter", () => {
-      gsap.to(card, { y: -4, duration: 0.25, ease: "power2.out" });
+  if (copyBtn && copyText) {
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("sameulhasanbd@gmail.com");
+        copyText.textContent = "Copied";
+        if (liveRegion) liveRegion.textContent = "Email address copied to clipboard.";
+        window.setTimeout(() => {
+          copyText.textContent = "Copy Email";
+          if (liveRegion) liveRegion.textContent = "";
+        }, 2000);
+      } catch {
+        copyText.textContent = "sameulhasanbd@gmail.com";
+      }
     });
-
-    card.addEventListener("mouseleave", () => {
-      gsap.to(card, { y: 0, duration: 0.25, ease: "power2.out" });
-    });
-  });
-}
-
-function initAnimations() {
-  if (prefersReducedMotion || !window.gsap) return;
-
-  if (window.ScrollTrigger) {
-    gsap.registerPlugin(ScrollTrigger);
   }
 
-  const heroIntro = gsap.utils.toArray("[data-hero-intro]");
-  gsap.from(heroIntro, {
-    opacity: 0,
-    y: 22,
-    duration: 0.8,
-    stagger: 0.12,
-    ease: "power2.out"
-  });
-
-  const revealSections = gsap.utils.toArray("[data-reveal]");
-  revealSections.forEach(section => {
-    gsap.from(section, {
-      opacity: 0,
-      y: 20,
-      duration: 0.7,
-      ease: "power2.out",
-      scrollTrigger: {
-        trigger: section,
-        start: "top 85%"
-      }
+  const topBtn = document.getElementById("back-to-top-btn");
+  if (topBtn) {
+    topBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: reducedMotionQuery.matches ? "auto" : "smooth" });
     });
-  });
-
-  const staggerGroups = gsap.utils.toArray("[data-stagger]");
-  staggerGroups.forEach(group => {
-    const items = group.querySelectorAll("[data-reveal-item]");
-    if (!items.length) return;
-
-    gsap.from(items, {
-      opacity: 0,
-      y: 16,
-      duration: 0.55,
-      ease: "power2.out",
-      stagger: 0.08,
-      scrollTrigger: {
-        trigger: group,
-        start: "top 88%"
-      }
-    });
-  });
-
-  initInteractiveCards();
+  }
 }
 
-window.addEventListener("keydown", event => {
-  if (event.key === "Escape") closeProjectModal();
-});
-
 document.addEventListener("DOMContentLoaded", () => {
-  typeRole();
-  initNavigation();
+  initThemeToggle();
+  initTypewriter();
+  initScrollspy();
+  initNavigationDrawer();
+  initModalController();
+  initCardSpatialHover();
   renderProjects();
-  initProjectFilter();
-  initSkillsTabs();
-  initEmailCopy();
-  initBackToTop();
-  initAnimations();
-  lucide.createIcons();
+  renderSkills();
+  renderCertificates();
+  initInteractions();
+  initUtilities();
 });
