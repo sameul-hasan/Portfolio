@@ -84,6 +84,7 @@ const sphereVertexShader = `
 
   varying vec3 vNormal;
   varying vec3 vViewPos;
+  varying vec3 vLocalPos;
   varying float vNoise;
   varying float vPulse;
 
@@ -93,11 +94,10 @@ const sphereVertexShader = `
     vec3 pos = position;
     vec3 nrm = normalize(position);
 
-    float n1 = snoise(nrm * uNoiseDensity + vec3(uTime * 0.22, -uTime * 0.16, uTime * 0.19));
-    float n2 = snoise(nrm * (uNoiseDensity * 2.1) - vec3(uTime * 0.34));
+    float n1 = snoise(nrm * uNoiseDensity + vec3(uTime * 0.21, -uTime * 0.15, uTime * 0.18));
+    float n2 = snoise(nrm * (uNoiseDensity * 2.15) - vec3(uTime * 0.32));
     float combined = n1 * 0.72 + n2 * 0.28;
 
-    // Gentle cursor proximity ripple in local XY
     float pointerDist = length(nrm.xy - uPointer * 0.85);
     float ripple = exp(-pointerDist * 2.8) * uHover * 0.22;
 
@@ -105,25 +105,28 @@ const sphereVertexShader = `
 
     vNoise = combined;
     vPulse = ripple;
+    vLocalPos = nrm;
     vNormal = normalize(normalMatrix * nrm);
 
     vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
     vViewPos = -mvPosition.xyz;
     gl_Position = projectionMatrix * mvPosition;
 
-    float baseSize = 2.65 + (combined * 1.35) + (ripple * 6.0);
-    gl_PointSize = max(1.2, baseSize * uPixelRatio * (7.2 / max(1.0, -mvPosition.z)));
+    float baseSize = 2.55 + (combined * 1.25) + (ripple * 5.8);
+    gl_PointSize = max(1.2, baseSize * uPixelRatio * (7.1 / max(1.0, -mvPosition.z)));
   }
 `;
 
 const sphereFragmentShader = `
   uniform vec3 uColorDeep;
   uniform vec3 uColorMid;
+  uniform vec3 uColorWarm;
   uniform vec3 uColorRim;
   uniform float uOpacity;
 
   varying vec3 vNormal;
   varying vec3 vViewPos;
+  varying vec3 vLocalPos;
   varying float vNoise;
   varying float vPulse;
 
@@ -135,10 +138,14 @@ const sphereFragmentShader = `
     vec3 normal = normalize(vNormal);
     vec3 viewDir = normalize(vViewPos);
     float ndotv = abs(dot(viewDir, normal));
-    float fresnel = pow(clamp(1.0 - ndotv, 0.0, 1.0), 2.1);
+    float fresnel = pow(clamp(1.0 - ndotv, 0.0, 1.0), 2.15);
 
-    vec3 tone = mix(uColorDeep, uColorMid, clamp(vNoise * 0.65 + 0.5, 0.0, 1.0));
-    tone = mix(tone, uColorRim, clamp(fresnel * 0.9 + vPulse * 1.4, 0.0, 1.0));
+    float verticalMix = clamp(vLocalPos.y * 0.5 + 0.5, 0.0, 1.0);
+    float noiseMix = clamp(vNoise * 0.65 + 0.5, 0.0, 1.0);
+
+    vec3 auroraBase = mix(uColorDeep, uColorMid, noiseMix);
+    auroraBase = mix(auroraBase, uColorWarm, smoothstep(0.42, 0.92, verticalMix) * 0.48);
+    vec3 tone = mix(auroraBase, uColorRim, clamp(fresnel * 0.92 + vPulse * 1.45, 0.0, 1.0));
 
     float alpha = alphaCircle * (0.34 + fresnel * 0.66) * uOpacity;
     gl_FragColor = vec4(tone, alpha);
@@ -151,38 +158,43 @@ const dustVertexShader = `
   uniform float uScroll;
   attribute float aSeed;
   varying float vAlpha;
+  varying float vTint;
 
   void main() {
     vec3 pos = position;
-    pos.y += sin(uTime * 0.28 + aSeed) * 0.22 + (uScroll * 1.2);
-    pos.x += cos(uTime * 0.22 + aSeed * 1.3) * 0.16;
+    pos.y += sin(uTime * 0.26 + aSeed) * 0.22 + (uScroll * 1.15);
+    pos.x += cos(uTime * 0.21 + aSeed * 1.3) * 0.16;
 
     vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
     gl_Position = projectionMatrix * mvPosition;
 
-    gl_PointSize = max(1.0, (1.8 + sin(aSeed + uTime) * 0.6) * uPixelRatio * (8.0 / max(1.0, -mvPosition.z)));
-    vAlpha = smoothstep(18.0, 2.0, -mvPosition.z) * (0.28 + 0.22 * sin(uTime * 0.9 + aSeed));
+    gl_PointSize = max(1.0, (1.75 + sin(aSeed + uTime) * 0.55) * uPixelRatio * (7.8 / max(1.0, -mvPosition.z)));
+    vAlpha = smoothstep(18.0, 2.0, -mvPosition.z) * (0.26 + 0.2 * sin(uTime * 0.85 + aSeed));
+    vTint = fract(aSeed * 0.37);
   }
 `;
 
 const dustFragmentShader = `
-  uniform vec3 uDustColor;
+  uniform vec3 uDustCool;
+  uniform vec3 uDustWarm;
   varying float vAlpha;
+  varying float vTint;
 
   void main() {
     float dist = distance(gl_PointCoord, vec2(0.5));
     if (dist > 0.5) discard;
     float glow = smoothstep(0.5, 0.05, dist);
-    gl_FragColor = vec4(uDustColor, glow * vAlpha);
+    vec3 col = mix(uDustCool, uDustWarm, smoothstep(0.65, 0.95, vTint));
+    gl_FragColor = vec4(col, glow * vAlpha);
   }
 `;
 
 function resolveIsDark() {
   const meta = document.querySelector('meta[name="color-scheme"]');
-  const content = meta?.getAttribute("content") || "light dark";
+  const content = meta?.getAttribute("content") || "dark light";
   if (content === "dark") return true;
   if (content === "light") return false;
-  return darkSchemeQuery.matches;
+  return !window.matchMedia("(prefers-color-scheme: light)").matches;
 }
 
 function initScene() {
@@ -208,7 +220,7 @@ function initScene() {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(
-    40,
+    39,
     window.innerWidth / Math.max(window.innerHeight, 1),
     0.1,
     60
@@ -218,18 +230,19 @@ function initScene() {
   const sculptureGroup = new THREE.Group();
   scene.add(sculptureGroup);
 
-  // 1. Primary Custom GLSL Simplex-Noise Fresnel Particle Sculpture (~10,200 points)
-  const sphereGeo = new THREE.IcosahedronGeometry(1.72, 26);
+  // Primary Aurora Simplex-Noise Fresnel Particle Sphere
+  const sphereGeo = new THREE.IcosahedronGeometry(1.62, 26);
   const sphereUniforms = {
     uTime: { value: 0 },
     uPixelRatio: { value: getDpr() },
     uNoiseDensity: { value: 1.55 },
-    uNoiseStrength: { value: 0.26 },
+    uNoiseStrength: { value: 0.25 },
     uPointer: { value: new THREE.Vector2(0, 0) },
     uHover: { value: 0 },
-    uColorDeep: { value: new THREE.Color("#2563eb") },
-    uColorMid: { value: new THREE.Color("#6366f1") },
-    uColorRim: { value: new THREE.Color("#67e8f9") },
+    uColorDeep: { value: new THREE.Color("#312e81") },
+    uColorMid: { value: new THREE.Color("#a855f7") },
+    uColorWarm: { value: new THREE.Color("#f59e0b") },
+    uColorRim: { value: new THREE.Color("#38bdf8") },
     uOpacity: { value: 1.0 }
   };
 
@@ -245,22 +258,22 @@ function initScene() {
   const particleSphere = new THREE.Points(sphereGeo, sphereMat);
   sculptureGroup.add(particleSphere);
 
-  // 2. Crisp Equator & Meridian Hairline Orbital Guides
+  // Subtle Equatorial & Meridian Hairlines
   const guideMat = new THREE.MeshBasicMaterial({
-    color: 0x67e8f9,
+    color: 0x38bdf8,
     transparent: true,
-    opacity: 0.14
+    opacity: 0.13
   });
-  const equatorRing = new THREE.Mesh(new THREE.TorusGeometry(2.26, 0.006, 12, 140), guideMat);
+  const equatorRing = new THREE.Mesh(new THREE.TorusGeometry(2.14, 0.0055, 12, 140), guideMat);
   equatorRing.rotation.set(1.15, 0.28, 0.1);
   sculptureGroup.add(equatorRing);
 
-  const meridianRing = new THREE.Mesh(new THREE.TorusGeometry(2.44, 0.005, 12, 140), guideMat);
+  const meridianRing = new THREE.Mesh(new THREE.TorusGeometry(2.32, 0.0045, 12, 140), guideMat);
   meridianRing.rotation.set(-0.68, 0.85, 0.4);
   sculptureGroup.add(meridianRing);
 
-  // 3. Ambient Depth Starlight Field (460 GPU shader points)
-  const dustCount = 460;
+  // Ambient Aurora Depth Field
+  const dustCount = 420;
   const dustPos = new Float32Array(dustCount * 3);
   const dustSeeds = new Float32Array(dustCount);
   for (let i = 0; i < dustCount; i++) {
@@ -277,7 +290,8 @@ function initScene() {
     uTime: { value: 0 },
     uPixelRatio: { value: getDpr() },
     uScroll: { value: 0 },
-    uDustColor: { value: new THREE.Color("#93c5fd") }
+    uDustCool: { value: new THREE.Color("#93c5fd") },
+    uDustWarm: { value: new THREE.Color("#fbbf24") }
   };
 
   const dustMat = new THREE.ShaderMaterial({
@@ -295,20 +309,24 @@ function initScene() {
   function applySceneTheme() {
     const isDark = resolveIsDark();
     if (isDark) {
-      sphereUniforms.uColorDeep.value.set("#1d4ed8");
-      sphereUniforms.uColorMid.value.set("#818cf8");
-      sphereUniforms.uColorRim.value.set("#67e8f9");
+      sphereUniforms.uColorDeep.value.set("#312e81");
+      sphereUniforms.uColorMid.value.set("#a855f7");
+      sphereUniforms.uColorWarm.value.set("#f59e0b");
+      sphereUniforms.uColorRim.value.set("#38bdf8");
       sphereMat.blending = THREE.AdditiveBlending;
-      guideMat.color.setHex(0x67e8f9);
-      dustUniforms.uDustColor.value.set("#93c5fd");
+      guideMat.color.setHex(0x38bdf8);
+      dustUniforms.uDustCool.value.set("#93c5fd");
+      dustUniforms.uDustWarm.value.set("#fbbf24");
       dustMat.blending = THREE.AdditiveBlending;
     } else {
       sphereUniforms.uColorDeep.value.set("#0f172a");
-      sphereUniforms.uColorMid.value.set("#1e3a8a");
+      sphereUniforms.uColorMid.value.set("#4f46e5");
+      sphereUniforms.uColorWarm.value.set("#d97706");
       sphereUniforms.uColorRim.value.set("#0284c7");
       sphereMat.blending = THREE.NormalBlending;
-      guideMat.color.setHex(0x334155);
-      dustUniforms.uDustColor.value.set("#475569");
+      guideMat.color.setHex(0x475569);
+      dustUniforms.uDustCool.value.set("#475569");
+      dustUniforms.uDustWarm.value.set("#b45309");
       dustMat.blending = THREE.NormalBlending;
     }
     sphereMat.needsUpdate = true;
@@ -316,10 +334,9 @@ function initScene() {
     renderSingleFrame();
   }
 
-  // Align sculpture cleanly inside #hero-3d-stage at scroll = 0
   const ndcVec = new THREE.Vector3();
   const dirVec = new THREE.Vector3();
-  const stageWorldTarget = new THREE.Vector3(1.8, 0.05, 0);
+  const stageWorldTarget = new THREE.Vector3(1.85, 0.05, 0);
   let stageScaleTarget = 1;
 
   function updateStageAnchor() {
@@ -339,10 +356,9 @@ function initScene() {
     const visibleHeight = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)) * camera.position.z;
     const worldPerPixel = visibleHeight / Math.max(window.innerHeight, 1);
     const stageWorldRadius = Math.min(rect.width, rect.height) * worldPerPixel * 0.5;
-    stageScaleTarget = THREE.MathUtils.clamp(stageWorldRadius / 2.38, 0.58, 1.12);
+    stageScaleTarget = THREE.MathUtils.clamp(stageWorldRadius / 2.32, 0.56, 1.06);
   }
 
-  // Pointer & Drag-to-orbit
   const targetPointer = new THREE.Vector2(0, 0);
   let hoverTarget = 0;
   let isDragging = false;
@@ -410,12 +426,12 @@ function initScene() {
 
     const scrollY = window.scrollY || 0;
     const vh = Math.max(window.innerHeight, 1);
-    const scrollProgress = THREE.MathUtils.clamp(scrollY / (vh * 0.95), 0, 1);
+    const scrollProgress = THREE.MathUtils.clamp(scrollY / (vh * 0.9), 0, 1);
 
-    const targetX = THREE.MathUtils.lerp(stageWorldTarget.x, 1.45, scrollProgress);
+    const targetX = THREE.MathUtils.lerp(stageWorldTarget.x, 1.5, scrollProgress);
     const targetY = THREE.MathUtils.lerp(stageWorldTarget.y, 0.1, scrollProgress);
-    const targetZ = THREE.MathUtils.lerp(0, -4.5, scrollProgress);
-    const targetScale = stageScaleTarget * THREE.MathUtils.lerp(1, 0.85, scrollProgress);
+    const targetZ = THREE.MathUtils.lerp(0, -4.6, scrollProgress);
+    const targetScale = stageScaleTarget * THREE.MathUtils.lerp(1, 0.84, scrollProgress);
 
     if (animateMotion) {
       sculptureGroup.position.x = THREE.MathUtils.lerp(sculptureGroup.position.x, targetX, 0.1);
@@ -428,9 +444,9 @@ function initScene() {
     }
 
     const isDark = resolveIsDark();
-    const fade = THREE.MathUtils.lerp(1, 0.22, scrollProgress);
+    const fade = THREE.MathUtils.lerp(1, 0.2, scrollProgress);
     sphereUniforms.uOpacity.value = fade;
-    guideMat.opacity = (isDark ? 0.15 : 0.12) * fade;
+    guideMat.opacity = (isDark ? 0.14 : 0.11) * fade;
     dustUniforms.uScroll.value = scrollY / vh;
 
     if (animateMotion) {
@@ -451,10 +467,10 @@ function initScene() {
       particleSphere.rotation.y = simTime * 0.09 + dragRotY + sphereUniforms.uPointer.value.x * 0.24;
       particleSphere.rotation.x = dragRotX - sphereUniforms.uPointer.value.y * 0.2;
 
-      equatorRing.rotation.z += dt * 0.14;
+      equatorRing.rotation.z += dt * 0.13;
       equatorRing.rotation.y += dt * 0.08;
-      meridianRing.rotation.x -= dt * 0.11;
-      meridianRing.rotation.z -= dt * 0.09;
+      meridianRing.rotation.x -= dt * 0.1;
+      meridianRing.rotation.z -= dt * 0.08;
 
       dustPoints.rotation.y = simTime * 0.014 + sphereUniforms.uPointer.value.x * 0.05;
     } else {

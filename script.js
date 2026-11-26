@@ -1,189 +1,119 @@
-// Md. Sameul Hasan - Editorial Portfolio UI Controller
+// Md. Sameul Hasan - Result-Driven Compact Portfolio Controller
 
 const portfolioData = {
-  workflows: [
+  experience: [
     {
-      id: "everyday-code-idea",
-      title: "Everyday Random Code Idea Bot",
-      file: "workflows/everyday-code-idea.json",
-      summary: "Scheduled daily at 07:30 Asia/Dhaka: chains two Groq LangChain agents (Llama 3.1 8B keyword generator → Llama 3.3 70B project architect) and pushes formatted coding prompts to Telegram.",
-      nodes: ["Schedule Trigger (07:30)", "AI Agent 1 (Llama 3.1 8B)", "AI Agent 2 (Llama 3.3 70B)", "Telegram Bot Delivery"]
+      id: "diurc-president",
+      period: "CURRENT",
+      title: "President",
+      org: "DIU Robotics Club (DIURC)",
+      result: "Club Leadership",
+      summary: "Directing technical workshops, hardware & AI project tracks, inter-university competition prep, and engineering volunteer teams at Daffodil International University."
     },
     {
-      id: "news-fetching-bot",
-      title: "Hacker News AI Summarizer Pipeline",
-      file: "workflows/news-fetching-bot.json",
-      summary: "Fetches top Hacker News IDs via HTTP, batches the top 5 stories, queries individual item payloads, summarizes them into strict JSON with Groq Llama 3.3 70B, and exports a structured JSON file.",
-      nodes: ["HTTP Request (Top Stories)", "Code Slice (Top 5)", "SplitInBatches Loop", "Item Fetch", "Groq Summarizer", "Convert to JSON File"]
+      id: "icadhi-chair",
+      period: "2026",
+      title: "Registration Chair & Systems Builder",
+      org: "IEEE ICADHI 2026 Congress",
+      result: "298 Users · 7d",
+      summary: "Built and deployed a Firebase Auth + Cloud Firestore QR check-in operations platform in one week, managing 298 congress registrations, kits, meals, and entry queues."
     },
     {
-      id: "mailing-bot",
-      title: "Gmail AI Triage & Inbox Agent",
-      file: "workflows/mailing-bot.json",
-      summary: "Chat-triggered LangChain orchestrator backed by Groq LLM, window memory buffer, and a Gmail tool node to fetch and triage recent inbox messages on demand.",
-      nodes: ["Chat Trigger", "Groq Chat Model", "Window Buffer Memory", "Gmail Tool (getAll)", "Coordinator AI Agent"]
+      id: "nasa-space-apps",
+      period: "TEAM PHOENIX",
+      title: "Hackathon Builder",
+      org: "NASA Space Apps Challenge — Barishal",
+      result: "GLOBE Challenge",
+      summary: "Designed and prototyped an interactive environmental science protocol game under rapid 48-hour hackathon constraints."
     },
     {
-      id: "research-bot",
-      title: "Multi-Agent Research & Document Orchestrator",
-      file: "workflows/research-bot.json",
-      summary: "Coordinator agent enforcing strict tool delegation to specialized ResearchAgent and DocumentAgent sub-workflows via n8n toolWorkflow nodes.",
-      nodes: ["Chat Trigger", "Coordinator AI Agent", "Groq Chat Model", "Buffer Memory", "Sub-Workflow Tool"]
+      id: "diu-swe",
+      period: "B.SC. SWE",
+      title: "Software Engineering Student",
+      org: "Daffodil International University (FSIT)",
+      result: "CGPA 3.66 / 4.00",
+      summary: "Focused on software architecture, relational SQL databases, algorithms, applied machine learning, and cloud security foundations."
     }
   ],
 
   projects: [
     {
-      id: "slm-canvas",
-      title: "SLM Canvas",
-      tagline: "Offline React & Tailwind playground powered by quantized SLMs",
-      category: "AI & SLMs",
-      badges: ["Qwen 2.5 Coder", "Local Inference", "React", "Monaco Editor"],
-      summary: "Runs quantized small language models locally to generate, syntax-validate, and preview editable React + Tailwind UI components offline.",
-      architecture: "Prompt Input → Quantized SLM Inference → JSX Syntax Validation → Monaco Editor + Live Preview",
-      highlights: [
-        "Operates completely offline for low-connectivity testing and zero inference cost.",
-        "Validates JSX syntax prior to rendering so malformed outputs fail safely.",
-        "Pairs Monaco Editor with live preview and reusable component export."
-      ],
-      github: "https://github.com/sameul-hasan",
-      metrics: "Offline-first"
-    },
-    {
       id: "icadhi-dashboard",
       title: "ICADHI 2026 Operations Dashboard",
       tagline: "Registration, QR check-in, and live congress coordination",
       category: "Web & Full-Stack",
-      badges: ["Firebase Auth", "Cloud Firestore", "JavaScript", "QR Engine"],
-      summary: "Engineered in one week as Registration Chair to handle attendee signups, QR badge scanning, and live meal/kit tracking for IEEE ICADHI 2026.",
-      architecture: "Registration Intake → QR Email Dispatch → Mobile Scanner → Firestore Sync → Ops Dashboard",
+      resultBadge: "298 users · 7d build",
+      badges: ["Firebase Auth", "Cloud Firestore", "JavaScript", "QR Engine", "FCM"],
+      summary: "Shipped a full-stack operations platform in 7 days to replace manual spreadsheets with instant QR badge check-in and real-time kit/meal tracking for IEEE ICADHI 2026.",
+      architecture: "Registration Intake → QR Email Dispatch → Mobile Scanner → Firestore Sync → Live Ops Dashboard",
       highlights: [
-        "Delivered end-to-end within a seven-day pre-conference deadline.",
-        "Coordinated 298 congress registrations and streamlined entry queues.",
-        "Synchronized real-time attendance, kit, and meal counts across volunteers."
+        "Delivered end-to-end inside a strict 7-day pre-conference deadline.",
+        "Coordinated 298 congress registrations with zero manual lookup bottlenecks.",
+        "Synchronized live attendance, meal, and kit counts across on-site volunteers."
       ],
-      github: "https://github.com/sameul-hasan",
-      metrics: "298 users"
+      github: "https://github.com/sameul-hasan"
     },
     {
-      id: "shohayok",
-      title: 'Shohayok (<span lang="bn">সহায়ক</span>)',
-      tagline: "Bilingual university assistant grounded in policy documents",
-      category: "AI & Agentic Systems",
-      badges: ["Gemini API", "RAG", "Bangla NLP", "ElevenLabs"],
-      summary: "Answers Bangla and English student queries strictly from uploaded course outlines, notices, and university policy handbooks.",
-      architecture: "PDF / OCR Ingestion → Chunking + Embeddings → Grounded Gemini Retrieval → Optional Audio Playback",
+      id: "slm-canvas",
+      title: "SLM Canvas",
+      tagline: "Offline React & Tailwind playground powered by quantized SLMs",
+      category: "AI & SLMs",
+      resultBadge: "100% offline · $0 API",
+      badges: ["Qwen 2.5 Coder", "Local Inference", "React", "Tailwind CSS", "Monaco Editor"],
+      summary: "Local-first playground running quantized Qwen 2.5 Coder models on-device to generate, syntax-validate, and live-preview React + Tailwind components without cloud APIs.",
+      architecture: "Prompt Input → Local Quantized SLM → JSX Syntax Validator → Monaco Editor + Live Preview",
       highlights: [
-        "Restricts answers to retrieved institutional documents to prevent hallucinations.",
-        "Supports seamless Bangla and English academic Q&A.",
-        "Integrates optional ElevenLabs voice synthesis for quick listening."
+        "Runs fully offline for low-connectivity workflows and $0 inference cost.",
+        "Pre-render JSX syntax validation catches broken generated code early.",
+        "Integrates Monaco Editor with instant preview and clean component file export."
       ],
-      github: "https://github.com/sameul-hasan",
-      metrics: "Grounded RAG"
-    },
-    {
-      id: "n8n-agent-workflows",
-      title: "Autonomous n8n AI Workflows",
-      tagline: "4 multi-step Groq + LangChain automation pipelines",
-      category: "AI & Agentic Systems",
-      badges: ["n8n", "LangChain Agents", "Groq Llama 3.3", "Gmail & Telegram"],
-      summary: "Four production-ready n8n agent pipelines automating daily coding ideas, Hacker News JSON curation, Gmail inbox triage, and research delegation.",
-      architecture: "Schedule / Chat Trigger → LangChain Agent (Groq) → Memory + Tool Calls → Telegram / File Output",
-      highlights: [
-        "All 4 sanitized n8n JSON definitions are inspectable and downloadable right inside this modal.",
-        "Chains fast Llama 3.1 8B keyword generation with Llama 3.3 70B structured synthesis.",
-        "Covers batch HTTP loops, OAuth Gmail tooling, and sub-workflow orchestration."
-      ],
-      github: "https://github.com/sameul-hasan",
-      metrics: "4 live JSONs",
-      hasWorkflowInspector: true
+      github: "https://github.com/sameul-hasan"
     },
     {
       id: "skinx",
       title: "SkinX Triage Prototype",
-      tagline: "Fairness-focused dermatology pre-screening concept",
+      tagline: "Bias-aware dermatology pre-screening for South Asian skin tones",
       category: "AI & HealthTech",
-      badges: ["PyTorch", "MedSAM", "U-Net", "EfficientNet-B5"],
-      summary: "Hackathon computer-vision pipeline exploring lesion segmentation and domain adaptation across South Asian skin tones for 23 conditions.",
-      architecture: "Image Cleanup → Lesion Segmentation (MedSAM / U-Net) → EfficientNet-B5 + DAAN → Triage Output",
+      resultBadge: "23 conditions · CV",
+      badges: ["PyTorch", "MedSAM", "U-Net", "EfficientNet-B5", "DAAN"],
+      summary: "Hackathon computer-vision pipeline pairing MedSAM/U-Net lesion segmentation with DAAN domain adaptation to reduce diagnostic bias across 23 skin conditions.",
+      architecture: "Image Cleanup → Segmentation (MedSAM / U-Net) → EfficientNet-B5 + DAAN → Triage Output",
       highlights: [
-        "Addresses dataset representation gaps on darker Fitzpatrick skin tones.",
-        "Combines MedSAM + U-Net segmentation with transfer-learning experiments.",
-        "Scoped for low-bandwidth PWA and Telegram triage flows."
+        "Targeted dataset bias on darker South Asian Fitzpatrick skin tones.",
+        "Benchmarked MedSAM + U-Net segmentation paired with domain-adapted classification.",
+        "Designed around lightweight PWA and Telegram delivery for low-bandwidth access."
       ],
-      github: "https://github.com/sameul-hasan",
-      metrics: "23 conditions"
-    },
-    {
-      id: "fiftheye-ai",
-      title: 'FifthEye AI (<span lang="bn">যাচাই</span>)',
-      tagline: "Instructor-in-the-loop paper exam workflow concept",
-      category: "AI & Agentic Systems",
-      badges: ["Vision LLMs", "RAG", "FastAPI", "EdTech"],
-      summary: "Early concept assisting instructors with handwritten exam digitization, rubric-aligned draft feedback, and LMS score export.",
-      architecture: "Script Capture → Vision / OCR Extraction → Rubric RAG Matching → Draft Feedback → LMS Export",
-      highlights: [
-        "Reduces repetitive grading overhead while preserving instructor judgment.",
-        "Generates rubric-mapped feedback notes alongside draft score suggestions.",
-        "Designed for bilingual Bangla and English academic scripts."
-      ],
-      github: "https://github.com/sameul-hasan",
-      metrics: "Concept"
+      github: "https://github.com/sameul-hasan"
     }
   ],
 
   skills: [
-    {
-      id: "ai",
-      title: "AI & Agentic Systems",
-      badge: "Applied",
-      items: [
-        { name: "Quantized SLMs & Local Inference", level: "Applied", desc: "Local Qwen 2.5 Coder execution, prompt constraints, and deterministic JSX validation." },
-        { name: "RAG & LLM Orchestration", level: "Applied", desc: "Document-grounded pipelines with Gemini, Groq Llama 3.3, embeddings, and memory buffers." },
-        { name: "Workflow Automation (n8n)", level: "4 Pipelines", desc: "Multi-agent tool calling, batch HTTP scraping loops, Telegram/Gmail triggers." },
-        { name: "Computer Vision & PyTorch", level: "Intermediate", desc: "Segmentation and transfer learning with MedSAM, U-Net, EfficientNet, and OpenCV." }
-      ]
-    },
-    {
-      id: "fullstack",
-      title: "Web & Product Engineering",
-      badge: "Core",
-      items: [
-        { name: "Modern HTML, CSS & JavaScript", level: "Core", desc: "Semantic architecture, native <dialog> & CSS layers, Three.js GLSL shaders." },
-        { name: "Firebase Auth & Cloud Firestore", level: "Shipped", desc: "Live event operations dashboards, QR check-in systems, and real-time sync." },
-        { name: "PHP & Laravel", level: "Certified", desc: "MVC architecture, routing, controllers, and Blade templating." },
-        { name: "Figma UI/UX Systems", level: "Certified", desc: "Wireframing, component libraries, and clean developer handoff." }
-      ]
-    },
-    {
-      id: "languages",
-      title: "Languages & Data",
-      badge: "SQL & Python",
-      items: [
-        { name: "Python", level: "Primary", desc: "PyTorch, FastAPI, NumPy, Pandas, Matplotlib, and automation tooling." },
-        { name: "Relational SQL", level: "Certified", desc: "Multi-table joins, subqueries, set operations, and analytical aggregations." },
-        { name: "Data Engineering", level: "Certified", desc: "ETL pipeline fundamentals, warehousing concepts, and structured storage." },
-        { name: "JavaScript (ES6+), C / C++, Java", level: "Core", desc: "Async browser runtime, data structures in C/C++, and OOP principles in Java." }
-      ]
-    },
-    {
-      id: "cloud",
-      title: "Cloud, Security & Ops",
-      badge: "AWS & Git",
-      items: [
-        { name: "AWS Cloud Security Foundations", level: "AWS Academy", desc: "IAM policies, shared responsibility architecture, and cloud compliance basics." },
-        { name: "Git & GitHub Collaboration", level: "Certified", desc: "Branch workflows, code reviews, merge hygiene, and GitHub Pages deployment." },
-        { name: "Docker & Local Stacks", level: "Proficient", desc: "Containerized environments for APIs and self-hosted automation services." },
-        { name: "Technical Team Leadership", level: "DIURC", desc: "Leading club workshops, robotics competitions, and multi-team event execution." }
-      ]
-    }
+    { id: "qslm", domain: "ai", name: "Quantized SLMs", level: "Local Inference", desc: "On-device Qwen 2.5 Coder prompting, constraints, and JSX validation." },
+    { id: "cv", domain: "ai", name: "PyTorch & Vision", level: "23-Class CV", desc: "MedSAM, U-Net, EfficientNet-B5, and DAAN domain adaptation experiments." },
+    { id: "ml", domain: "ai", name: "ML Foundations", level: "2 Certs", desc: "Supervised/unsupervised pipelines, classification, and model evaluation." },
+    { id: "dataeng", domain: "ai", name: "Data Engineering", level: "DataCamp", desc: "ETL pipelines, warehousing concepts, and structured dataset preparation." },
+
+    { id: "webcore", domain: "fullstack", name: "HTML5, CSS3 & JS", level: "CodeSignal", desc: "Semantic UI, CSS layers, native <dialog>, Three.js GLSL shaders." },
+    { id: "firebase", domain: "fullstack", name: "Firebase Suite", level: "298 Users", desc: "Firebase Auth, Cloud Firestore real-time sync, and FCM workflows." },
+    { id: "laravel", domain: "fullstack", name: "PHP & Laravel", level: "CodeSignal", desc: "MVC controllers, routing, Blade templates, and relational CRUD." },
+    { id: "figma", domain: "fullstack", name: "Figma UI/UX", level: "Udemy", desc: "Design systems, wireframing, component architecture, and handoff." },
+
+    { id: "python", domain: "languages", name: "Python", level: "2 Certs", desc: "PyTorch, NumPy, Pandas, Matplotlib, and FastAPI scripting." },
+    { id: "sql", domain: "languages", name: "Relational SQL", level: "3 Certs", desc: "Multi-table joins, subqueries, set operations, and aggregations." },
+    { id: "js", domain: "languages", name: "JavaScript (ES6+)", level: "Primary", desc: "Async browser flows, WebGL shader integration, and modular DOM UI." },
+    { id: "ccpp", domain: "languages", name: "C / C++ & Java", level: "Academic", desc: "Memory management, algorithms, and object-oriented software design." },
+
+    { id: "aws", domain: "cloud", name: "AWS Cloud Security", level: "AWS Academy", desc: "20-hour AWS Academy Graduate covering IAM, compliance, and security." },
+    { id: "git", domain: "cloud", name: "Git & GitHub", level: "DataCamp", desc: "Branching, merging, pull requests, and GitHub Pages deployment." },
+    { id: "docker", domain: "cloud", name: "Docker & Containers", level: "Proficient", desc: "Reproducible local environments for backend and web services." },
+    { id: "ops", domain: "cloud", name: "Team Operations", level: "DIURC Pres.", desc: "Coordinating engineering club tracks, workshops, and live events." }
   ],
 
   certificates: [
     {
       id: "aws-cloud-security",
       title: "AWS Academy Graduate — Cloud Security Foundations",
-      issuer: "Amazon Web Services (AWS) Academy",
+      issuer: "AWS Academy",
       date: "Apr 18, 2026",
       category: "Cloud & Security",
       credentialId: "20 Hours • Training Badge",
@@ -356,9 +286,12 @@ const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
 const canHoverQuery = window.matchMedia("(hover: hover)");
 
 const state = {
+  expandedExpId: "diurc-president",
+  expandedProjectId: "icadhi-dashboard",
   projectCategory: "All",
-  skillCategory: "all",
-  certCategory: "All"
+  skillCategory: "ai",
+  certCategory: "All",
+  certGridExpanded: false
 };
 
 function escapeHtml(text) {
@@ -378,7 +311,7 @@ function initTypewriter() {
     "Software Engineering student at DIU",
     "President, DIU Robotics Club",
     "Full-stack web & Firebase systems builder",
-    "Applied AI, RAG & n8n workflow developer"
+    "Local SLM & computer vision developer"
   ];
 
   let roleIdx = 0;
@@ -424,7 +357,6 @@ function initTypewriter() {
   schedule(1800);
 }
 
-// Dark-first theme toggle supporting <meta name="color-scheme" content="dark light">
 function initThemeToggle() {
   const meta = document.querySelector('meta[name="color-scheme"]');
   const toggleBtn = document.getElementById("theme-toggle");
@@ -472,6 +404,26 @@ function initThemeToggle() {
   });
 }
 
+// Auto-hiding header fallback when container scroll-state is unsupported (content-first-noise-reduction)
+function initAutoHideHeaderFallback() {
+  if (CSS.supports("container-type", "scroll-state")) return;
+  const bar = document.getElementById("navbar");
+  if (!bar) return;
+
+  let lastY = window.scrollY;
+  window.addEventListener(
+    "scroll",
+    () => {
+      const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const y = Math.max(0, Math.min(window.scrollY, maxY));
+      if (y === lastY) return;
+      bar.classList.toggle("is-hidden", y > lastY && y > bar.offsetHeight);
+      lastY = y;
+    },
+    { passive: true }
+  );
+}
+
 function initScrollspy() {
   const navLinks = document.querySelectorAll(".primary-nav-list a");
   if (!navLinks.length) return;
@@ -505,6 +457,29 @@ function initScrollspy() {
   );
 
   sections.forEach((section) => observer.observe(section));
+}
+
+function initScrollReveal() {
+  const targets = document.querySelectorAll("[data-scroll-reveal]");
+  if (!targets.length) return;
+
+  if (reducedMotionQuery.matches) {
+    targets.forEach((el) => el.classList.add("is-inview"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-inview");
+        observer.unobserve(entry.target);
+      });
+    },
+    { rootMargin: "0px 0px -60px 0px", threshold: 0.05 }
+  );
+
+  targets.forEach((el) => observer.observe(el));
 }
 
 function initNavigationDrawer() {
@@ -619,7 +594,7 @@ function supportsTopLayerExit() {
 }
 
 async function closeTopLayer(dialogEl) {
-  if (!dialogEl.open) return;
+  if (!dialogEl?.open) return;
   if (!supportsTopLayerExit()) {
     dialogEl.setAttribute("data-closing", "");
     const animations = dialogEl.getAnimations({ subtree: true });
@@ -635,12 +610,9 @@ async function closeTopLayer(dialogEl) {
   dialogEl.close();
 }
 
-function initModalController() {
-  const modal = document.getElementById("detail-modal");
-  const closeBtn = document.getElementById("modal-close-btn");
-  if (!modal || !closeBtn) return;
-
-  closeBtn.addEventListener("click", () => closeTopLayer(modal));
+function bindModalLightDismiss(modal, closeBtn) {
+  if (!modal) return;
+  closeBtn?.addEventListener("click", () => closeTopLayer(modal));
 
   modal.addEventListener("cancel", (event) => {
     if (event.cancelable) {
@@ -677,6 +649,17 @@ function initModalController() {
   }
 }
 
+function initModalControllers() {
+  bindModalLightDismiss(
+    document.getElementById("detail-modal"),
+    document.getElementById("modal-close-btn")
+  );
+  bindModalLightDismiss(
+    document.getElementById("cmd-modal"),
+    document.getElementById("cmd-close-btn")
+  );
+}
+
 function initCardSpatialHover() {
   document.addEventListener(
     "pointermove",
@@ -693,8 +676,8 @@ function initCardSpatialHover() {
 
       card.style.setProperty("--mx", `${x.toFixed(0)}px`);
       card.style.setProperty("--my", `${y.toFixed(0)}px`);
-      card.style.setProperty("--rx", `${(-ny * 3.8).toFixed(2)}deg`);
-      card.style.setProperty("--ry", `${(nx * 3.8).toFixed(2)}deg`);
+      card.style.setProperty("--rx", `${(-ny * 3.5).toFixed(2)}deg`);
+      card.style.setProperty("--ry", `${(nx * 3.5).toFixed(2)}deg`);
     },
     { passive: true }
   );
@@ -711,8 +694,48 @@ function initCardSpatialHover() {
   );
 }
 
+// Render Compact Expandable Experience Rows
+function renderExperience() {
+  const container = document.getElementById("experience-accordion");
+  if (!container) return;
+
+  container.innerHTML = portfolioData.experience
+    .map((item) => {
+      const expanded = state.expandedExpId === item.id;
+      return `
+        <article class="accordion-item" data-expanded="${expanded}" data-exp-item="${escapeHtml(item.id)}">
+          <button
+            type="button"
+            class="accordion-trigger"
+            aria-expanded="${expanded}"
+            aria-controls="exp-panel-${escapeHtml(item.id)}"
+            data-toggle-exp="${escapeHtml(item.id)}"
+          >
+            <div class="acc-left">
+              <span class="acc-index">${escapeHtml(item.period)}</span>
+              <span class="acc-title">${escapeHtml(item.title)}</span>
+              <span class="acc-sub">${escapeHtml(item.org)}</span>
+            </div>
+            <div class="acc-right">
+              <span class="result-pill">${escapeHtml(item.result)}</span>
+              <span class="acc-plus" aria-hidden="true">+</span>
+            </div>
+          </button>
+
+          <div id="exp-panel-${escapeHtml(item.id)}" class="accordion-panel" ${expanded ? "" : "inert"}>
+            <div class="accordion-panel-inner">
+              <p class="acc-desc">${escapeHtml(item.summary)}</p>
+            </div>
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+}
+
+// Render Compact Accordion Projects (3 Projects)
 function renderProjects() {
-  const container = document.getElementById("projects-grid");
+  const container = document.getElementById("projects-accordion");
   if (!container) return;
 
   const list =
@@ -720,72 +743,73 @@ function renderProjects() {
       ? portfolioData.projects
       : portfolioData.projects.filter((p) => p.category === state.projectCategory);
 
+  if (list.length && !list.some((p) => p.id === state.expandedProjectId)) {
+    state.expandedProjectId = list[0].id;
+  }
+
   container.innerHTML = list
-    .map(
-      (project, idx) => `
-      <article class="surface-card interactive-card project-card">
-        <div class="project-card-top">
-          <span>0${idx + 1} / ${escapeHtml(project.category)}</span>
-          <span>${escapeHtml(project.metrics)}</span>
-        </div>
-
-        <h3 class="project-title">${project.title}</h3>
-        <p class="project-tagline">${escapeHtml(project.tagline)}</p>
-        <p class="project-summary">${escapeHtml(project.summary)}</p>
-
-        <ul class="tag-list" role="list" aria-label="Technologies used">
-          ${project.badges.map((b) => `<li class="tag-chip">${escapeHtml(b)}</li>`).join("")}
-        </ul>
-
-        <div class="project-card-footer">
-          <button type="button" class="card-action-link" data-open-project="${escapeHtml(project.id)}">
-            <span>${project.hasWorkflowInspector ? "Inspect 4 Workflows" : "Case Study"}</span>
-            <span aria-hidden="true">→</span>
+    .map((project, idx) => {
+      const expanded = state.expandedProjectId === project.id;
+      return `
+        <article class="accordion-item" data-expanded="${expanded}" data-project-item="${escapeHtml(project.id)}">
+          <button
+            type="button"
+            class="accordion-trigger"
+            aria-expanded="${expanded}"
+            aria-controls="proj-panel-${escapeHtml(project.id)}"
+            data-toggle-project="${escapeHtml(project.id)}"
+          >
+            <div class="acc-left">
+              <span class="acc-index">0${idx + 1}</span>
+              <span class="acc-title">${escapeHtml(project.title)}</span>
+              <span class="acc-sub">${escapeHtml(project.category)}</span>
+            </div>
+            <div class="acc-right">
+              <span class="result-pill">${escapeHtml(project.resultBadge)}</span>
+              <span class="acc-plus" aria-hidden="true">+</span>
+            </div>
           </button>
-          <a href="${escapeHtml(project.github)}" target="_blank" rel="noreferrer" class="icon-btn" aria-label="View ${escapeHtml(project.title.replace(/<[^>]+>/g, ""))} on GitHub">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
-              <path d="M9 18c-4.51 2-5-2-7-2"/>
-            </svg>
-          </a>
-        </div>
-      </article>
-    `
-    )
+
+          <div id="proj-panel-${escapeHtml(project.id)}" class="accordion-panel" ${expanded ? "" : "inert"}>
+            <div class="accordion-panel-inner">
+              <div class="project-expand-grid">
+                <div style="display: grid; gap: 0.7rem;">
+                  <p class="acc-desc">${escapeHtml(project.summary)}</p>
+                  <p class="acc-flow">${escapeHtml(project.architecture)}</p>
+                  <ul class="tag-list" role="list">
+                    ${project.badges.map((b) => `<li class="tag-chip">${escapeHtml(b)}</li>`).join("")}
+                  </ul>
+                </div>
+
+                <div style="display: grid; gap: 0.85rem;">
+                  <ul class="acc-outcomes" role="list">
+                    ${project.highlights.map((h) => `<li><span>${escapeHtml(h)}</span></li>`).join("")}
+                  </ul>
+                  <div class="acc-actions">
+                    <button type="button" class="card-action-link" data-open-project="${escapeHtml(project.id)}">Full Case Study →</button>
+                    <a href="${escapeHtml(project.github)}" target="_blank" rel="noreferrer" class="card-action-link">GitHub ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    })
     .join("");
 }
 
-async function loadWorkflowPreview(workflowId) {
-  const wf = portfolioData.workflows.find((item) => item.id === workflowId);
-  const summaryEl = document.getElementById("wf-summary");
-  const nodesEl = document.getElementById("wf-nodes");
-  const codeEl = document.getElementById("wf-json-code");
-  const downloadEl = document.getElementById("wf-download-link");
-  if (!wf || !summaryEl || !nodesEl || !codeEl || !downloadEl) return;
-
-  summaryEl.textContent = wf.summary;
-  nodesEl.innerHTML = wf.nodes.map((node) => `<li class="tag-chip">${escapeHtml(node)}</li>`).join("");
-  downloadEl.href = wf.file;
-  downloadEl.setAttribute("download", wf.file.split("/").pop());
-  codeEl.textContent = "Loading sanitized n8n workflow JSON...";
-
-  try {
-    const response = await fetch(wf.file);
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const parsed = await response.json();
-    codeEl.textContent = JSON.stringify(parsed, null, 2);
-  } catch {
-    codeEl.textContent = JSON.stringify(
-      {
-        name: wf.title,
-        file: wf.file,
-        pipelineNodes: wf.nodes,
-        note: "Open via http://localhost:8000 to fetch the full bundled JSON file."
-      },
-      null,
-      2
-    );
-  }
+function syncAccordionDOM(containerSelector, itemAttr, activeId) {
+  const items = document.querySelectorAll(`${containerSelector} [${itemAttr}]`);
+  items.forEach((item) => {
+    const id = item.getAttribute(itemAttr);
+    const isExpanded = id === activeId;
+    item.setAttribute("data-expanded", String(isExpanded));
+    const trigger = item.querySelector(".accordion-trigger");
+    const panel = item.querySelector(".accordion-panel");
+    if (trigger) trigger.setAttribute("aria-expanded", String(isExpanded));
+    if (panel) panel.inert = !isExpanded;
+  });
 }
 
 function openProjectModal(projectId) {
@@ -796,112 +820,66 @@ function openProjectModal(projectId) {
   const body = document.getElementById("modal-body");
   if (!project || !modal || !eyebrow || !title || !body) return;
 
-  eyebrow.textContent = `${project.category} • ${project.metrics}`;
-  title.innerHTML = project.title;
-
-  const workflowInspectorHtml = project.hasWorkflowInspector
-    ? `
-      <section>
-        <h2 class="modal-section-label">Bundled n8n Workflow Pipelines (Sanitized)</h2>
-        <div class="workflow-switcher" role="group" aria-label="Select n8n workflow">
-          ${portfolioData.workflows
-            .map(
-              (wf, idx) => `
-              <button type="button" class="filter-chip" data-wf-id="${escapeHtml(wf.id)}" aria-pressed="${idx === 0 ? "true" : "false"}">
-                ${escapeHtml(wf.title)}
-              </button>
-            `
-            )
-            .join("")}
-        </div>
-        <p id="wf-summary" class="project-summary"></p>
-        <ul id="wf-nodes" class="tag-list" role="list" aria-label="Workflow nodes"></ul>
-        <figure class="code-figure" style="margin-top: 0.9rem;">
-          <figcaption id="wf-code-caption" class="modal-section-label">Sanitized n8n JSON Definition</figcaption>
-          <pre class="code-block-pre" role="region" aria-labelledby="wf-code-caption" tabindex="0"><code id="wf-json-code">Loading...</code></pre>
-        </figure>
-      </section>
-    `
-    : "";
+  eyebrow.textContent = `${project.category} • ${project.resultBadge}`;
+  title.textContent = project.title;
 
   body.innerHTML = `
     <p>${escapeHtml(project.summary)}</p>
 
     <div>
       <h2 class="modal-section-label">System Flow</h2>
-      <p class="modal-arch-box">${escapeHtml(project.architecture)}</p>
+      <p class="acc-flow">${escapeHtml(project.architecture)}</p>
     </div>
 
     <div>
-      <h2 class="modal-section-label">Engineering Highlights</h2>
-      <ul class="modal-highlights" role="list">
+      <h2 class="modal-section-label">Verified Outcomes</h2>
+      <ul class="acc-outcomes" role="list">
         ${project.highlights.map((item) => `<li><span>${escapeHtml(item)}</span></li>`).join("")}
       </ul>
     </div>
 
-    ${workflowInspectorHtml}
-
     <div>
-      <h2 class="modal-section-label">Technologies</h2>
+      <h2 class="modal-section-label">Stack</h2>
       <ul class="tag-list" role="list">
         ${project.badges.map((badge) => `<li class="tag-chip">${escapeHtml(badge)}</li>`).join("")}
       </ul>
     </div>
 
     <div class="modal-footer">
-      <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
-        <a href="${escapeHtml(project.github)}" target="_blank" rel="noreferrer" class="btn btn-primary">GitHub Profile</a>
-        ${project.hasWorkflowInspector ? `<a id="wf-download-link" href="${escapeHtml(portfolioData.workflows[0].file)}" download class="btn btn-secondary">Download JSON</a>` : ""}
-      </div>
+      <a href="${escapeHtml(project.github)}" target="_blank" rel="noreferrer" class="btn btn-primary">GitHub Profile ↗</a>
       <button type="button" class="btn btn-ghost" data-close-modal>Close</button>
     </div>
   `;
 
   modal.showModal();
-
-  if (project.hasWorkflowInspector) {
-    loadWorkflowPreview(portfolioData.workflows[0].id);
-  }
 }
 
+// Render Compact Skill Pills
 function renderSkills() {
   const container = document.getElementById("skills-display-grid");
   if (!container) return;
 
-  const groups =
+  const list =
     state.skillCategory === "all"
       ? portfolioData.skills
-      : portfolioData.skills.filter((g) => g.id === state.skillCategory);
+      : portfolioData.skills.filter((s) => s.domain === state.skillCategory);
 
-  container.innerHTML = groups
+  container.innerHTML = list
     .map(
-      (group) => `
-      <article class="skill-domain">
-        <div class="skill-domain-head">
-          <h3>${escapeHtml(group.title)}</h3>
-          <span class="skill-domain-badge">${escapeHtml(group.badge)}</span>
+      (skill) => `
+      <article class="skill-pill-card interactive-card">
+        <div class="skill-pill-top">
+          <span class="skill-name">${escapeHtml(skill.name)}</span>
+          <span class="skill-level">${escapeHtml(skill.level)}</span>
         </div>
-        <ul role="list">
-          ${group.items
-            .map(
-              (skill) => `
-              <li class="skill-row">
-                <div class="skill-row-head">
-                  <span class="skill-name">${escapeHtml(skill.name)}</span>
-                  <span class="skill-level">${escapeHtml(skill.level)}</span>
-                </div>
-                <p class="skill-desc">${escapeHtml(skill.desc)}</p>
-              </li>
-            `
-            )
-            .join("")}
-        </ul>
+        <p class="skill-desc">${escapeHtml(skill.desc)}</p>
       </article>
     `
     )
     .join("");
 }
 
+// Render Compact Horizontal Credential Shelf
 function renderCertificates() {
   const container = document.getElementById("certificates-grid");
   if (!container) return;
@@ -939,7 +917,7 @@ function renderCertificates() {
             ${
               cert.verifyUrl
                 ? `<a href="${escapeHtml(cert.verifyUrl)}" target="_blank" rel="noreferrer" class="card-action-link">Verify ↗</a>`
-                : `<span class="skill-level">${escapeHtml(cert.credentialId.split("•")[0].trim())}</span>`
+                : `<span class="cert-meta-row">${escapeHtml(cert.credentialId.split("•")[0].trim())}</span>`
             }
           </div>
         </div>
@@ -987,6 +965,80 @@ function openCertificateModal(certId) {
   modal.showModal();
 }
 
+// Command Palette (⌘K / Ctrl+K)
+function initCommandPalette() {
+  const cmdModal = document.getElementById("cmd-modal");
+  const openBtn = document.getElementById("cmd-open-btn");
+  const searchInput = document.getElementById("cmd-search-input");
+  const resultsEl = document.getElementById("cmd-results");
+  if (!cmdModal || !openBtn || !searchInput || !resultsEl) return;
+
+  const commands = [
+    { label: "Profile & Track Record", type: "Section", run: () => document.getElementById("about")?.scrollIntoView() },
+    { label: "Selected Work (3 Projects)", type: "Section", run: () => document.getElementById("projects")?.scrollIntoView() },
+    { label: "Technical Stack", type: "Section", run: () => document.getElementById("skills")?.scrollIntoView() },
+    { label: "Verified Certifications (13)", type: "Section", run: () => document.getElementById("certificates")?.scrollIntoView() },
+    { label: "Contact Sameul", type: "Section", run: () => document.getElementById("contact")?.scrollIntoView() },
+    { label: "Toggle Dark / Light Theme", type: "Action", run: () => document.getElementById("theme-toggle")?.click() },
+    { label: "Copy Email (sameulhasanbd@gmail.com)", type: "Action", run: () => document.getElementById("copy-email-btn")?.click() },
+    ...portfolioData.projects.map((p) => ({
+      label: `${p.title} — ${p.resultBadge}`,
+      type: "Project",
+      run: () => openProjectModal(p.id)
+    })),
+    ...portfolioData.certificates.map((c) => ({
+      label: `${c.title} (${c.issuer})`,
+      type: "Credential",
+      run: () => openCertificateModal(c.id)
+    }))
+  ];
+
+  function renderCommands(query = "") {
+    const q = query.trim().toLowerCase();
+    const filtered = q ? commands.filter((c) => c.label.toLowerCase().includes(q) || c.type.toLowerCase().includes(q)) : commands;
+
+    resultsEl.innerHTML = filtered.length
+      ? filtered
+          .map(
+            (cmd, idx) => `
+          <button type="button" class="cmd-item" data-cmd-idx="${commands.indexOf(cmd)}" role="listitem">
+            <span>${escapeHtml(cmd.label)}</span>
+            <span class="cmd-item-type">${escapeHtml(cmd.type)}</span>
+          </button>
+        `
+          )
+          .join("")
+      : `<p class="acc-desc" style="padding: 0.75rem;">No matching sections, projects, or credentials.</p>`;
+  }
+
+  function openPalette() {
+    searchInput.value = "";
+    renderCommands("");
+    cmdModal.showModal();
+    searchInput.focus();
+  }
+
+  openBtn.addEventListener("click", openPalette);
+
+  window.addEventListener("keydown", (event) => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      if (cmdModal.open) closeTopLayer(cmdModal);
+      else openPalette();
+    }
+  });
+
+  searchInput.addEventListener("input", () => renderCommands(searchInput.value));
+
+  resultsEl.addEventListener("click", async (event) => {
+    const btn = event.target.closest("[data-cmd-idx]");
+    if (!btn) return;
+    const cmd = commands[Number(btn.dataset.cmdIdx)];
+    await closeTopLayer(cmdModal);
+    cmd?.run();
+  });
+}
+
 function bindFilterGroup(groupId, onSelect) {
   const group = document.getElementById(groupId);
   if (!group) return;
@@ -1004,6 +1056,10 @@ function bindFilterGroup(groupId, onSelect) {
 
 function initInteractions() {
   const modal = document.getElementById("detail-modal");
+  const shelf = document.getElementById("certificates-grid");
+  const prevBtn = document.getElementById("cert-prev-btn");
+  const nextBtn = document.getElementById("cert-next-btn");
+  const expandToggle = document.getElementById("cert-layout-toggle");
 
   bindFilterGroup("project-filters", (category) => {
     state.projectCategory = category || "All";
@@ -1011,16 +1067,48 @@ function initInteractions() {
   });
 
   bindFilterGroup("skill-filters", (category) => {
-    state.skillCategory = category || "all";
+    state.skillCategory = category || "ai";
     renderSkills();
   });
 
   bindFilterGroup("certificate-filters", (category) => {
     state.certCategory = category || "All";
     renderCertificates();
+    if (shelf) shelf.scrollLeft = 0;
+  });
+
+  prevBtn?.addEventListener("click", () => {
+    shelf?.scrollBy({ left: -320, behavior: reducedMotionQuery.matches ? "auto" : "smooth" });
+  });
+
+  nextBtn?.addEventListener("click", () => {
+    shelf?.scrollBy({ left: 320, behavior: reducedMotionQuery.matches ? "auto" : "smooth" });
+  });
+
+  expandToggle?.addEventListener("click", () => {
+    state.certGridExpanded = !state.certGridExpanded;
+    shelf?.classList.toggle("is-grid-expanded", state.certGridExpanded);
+    expandToggle.setAttribute("aria-expanded", String(state.certGridExpanded));
+    expandToggle.textContent = state.certGridExpanded ? "Collapse Shelf" : "Expand All";
   });
 
   document.addEventListener("click", (event) => {
+    const expBtn = event.target.closest("[data-toggle-exp]");
+    if (expBtn) {
+      const id = expBtn.dataset.toggleExp;
+      state.expandedExpId = state.expandedExpId === id ? null : id;
+      syncAccordionDOM("#experience-accordion", "data-exp-item", state.expandedExpId);
+      return;
+    }
+
+    const projToggle = event.target.closest("[data-toggle-project]");
+    if (projToggle) {
+      const id = projToggle.dataset.toggleProject;
+      state.expandedProjectId = state.expandedProjectId === id ? null : id;
+      syncAccordionDOM("#projects-accordion", "data-project-item", state.expandedProjectId);
+      return;
+    }
+
     const projectBtn = event.target.closest("[data-open-project]");
     if (projectBtn) {
       openProjectModal(projectBtn.dataset.openProject);
@@ -1030,16 +1118,6 @@ function initInteractions() {
     const certBtn = event.target.closest("[data-open-cert]");
     if (certBtn) {
       openCertificateModal(certBtn.dataset.openCert);
-      return;
-    }
-
-    const wfBtn = event.target.closest("[data-wf-id]");
-    if (wfBtn) {
-      const switcher = wfBtn.closest(".workflow-switcher");
-      switcher?.querySelectorAll("[data-wf-id]").forEach((btn) => {
-        btn.setAttribute("aria-pressed", String(btn === wfBtn));
-      });
-      loadWorkflowPreview(wfBtn.dataset.wfId);
       return;
     }
 
@@ -1080,14 +1158,18 @@ function initUtilities() {
 
 document.addEventListener("DOMContentLoaded", () => {
   initThemeToggle();
+  initAutoHideHeaderFallback();
   initTypewriter();
   initScrollspy();
+  initScrollReveal();
   initNavigationDrawer();
-  initModalController();
+  initModalControllers();
   initCardSpatialHover();
+  renderExperience();
   renderProjects();
   renderSkills();
   renderCertificates();
+  initCommandPalette();
   initInteractions();
   initUtilities();
 });
